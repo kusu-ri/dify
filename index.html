@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eef9ff">
+  <meta name="theme-color" content="#effaff">
+
   <title>ちょたまウォーク</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,61 +14,117 @@
 
 <main class="app">
 
-  <!-- ヘッダー -->
+  <!-- =========================
+       ロゴ
+  ========================== -->
   <header class="header">
+
     <div class="logo">
-      ちょたまウォーク
-      <span class="footprints">👣</span>
+      <span class="logo-chotama">ちょたま</span><span class="logo-walk">ウォーク</span>
+      <span class="paw">🐾</span>
     </div>
 
     <button
-      class="notification-button"
+      class="notification"
       onclick="openModal('お知らせ','新しいお知らせはありません。')"
       aria-label="お知らせ">
       ♢
     </button>
+
   </header>
 
 
-  <!-- 上部メニュー -->
+  <!-- =========================
+       上部メニュー
+  ========================== -->
   <section class="quick-menu">
 
+    <!-- くじ引き -->
     <button
       class="lottery-button"
       onclick="openModal('くじ引き','くじ引き画面は現在準備中です。')">
 
-      <span class="lottery-symbol">🎟</span>
-      <span>くじ引き</span>
+      <span class="sparkle sparkle-left">✦</span>
+
+      <span class="lottery-machine">
+        <span class="lottery-ball">●</span>
+        <span class="lottery-body">◇</span>
+      </span>
+
+      <span class="lottery-text">
+        <small>何が当たるかな？</small>
+        <strong>くじ引き</strong>
+      </span>
+
+      <span class="sparkle sparkle-right">✦</span>
 
     </button>
 
 
+    <!-- データ -->
     <button
       class="menu-button"
       onclick="openModal('データ','歩数データ画面は現在準備中です。')">
 
-      <span class="round-icon data-icon">▥</span>
-      <span class="menu-name">データ</span>
+      <span class="round-icon data-round">
+
+        <span class="shoe-mini">👟</span>
+
+        <span class="mini-chart">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+      </span>
+
+      <span class="menu-label">
+        データ
+      </span>
 
     </button>
 
 
+    <!-- ミッション -->
     <button
       class="menu-button"
       onclick="openModal('ミッション','ミッション画面は現在準備中です。')">
 
-      <span class="round-icon mission-icon">✓</span>
-      <span class="menu-name">ミッション</span>
+      <span class="round-icon mission-round">
+
+        <span class="clipboard">
+
+          <span class="clip-top"></span>
+
+          <span class="check-line">
+            <b>✓</b><i></i>
+          </span>
+
+          <span class="check-line">
+            <b>□</b><i></i>
+          </span>
+
+        </span>
+
+      </span>
+
+      <span class="menu-label">
+        ミッション
+      </span>
 
     </button>
 
   </section>
 
 
-  <!-- 今日の歩数 -->
+  <!-- =========================
+       今日の歩数
+  ========================== -->
   <section class="card steps-card">
 
-    <h2>今日の歩数</h2>
+    <h2>
+      今日の歩数
+    </h2>
 
     <div class="date">
       12月2日（火）
@@ -74,14 +132,17 @@
 
     <div class="steps-main">
 
-      <div class="shoe">
+      <span class="big-shoe">
         👟
-      </div>
+      </span>
 
-      <div class="steps-number">
+      <span class="steps-number">
         2,050
-        <span>歩</span>
-      </div>
+      </span>
+
+      <span class="steps-unit">
+        歩
+      </span>
 
     </div>
 
@@ -92,23 +153,27 @@
         <div class="progress-current"></div>
       </div>
 
-      <div class="target">
+      <span class="target">
         目標 8,000歩
-      </div>
+      </span>
 
     </div>
 
   </section>
 
 
-  <!-- たまぽ・ポイント -->
+  <!-- =========================
+       たまぽ / ポイント
+  ========================== -->
   <section class="balance-grid">
 
     <div class="card balance-card">
 
-      <h2>保有たまぽ</h2>
+      <h2>
+        保有たまぽ
+      </h2>
 
-      <div class="balance-main">
+      <div class="balance-content">
 
         <span class="coin">
           P
@@ -133,11 +198,13 @@
 
     <div class="card balance-card">
 
-      <h2>保有ポイント</h2>
+      <h2>
+        保有ポイント
+      </h2>
 
-      <div class="balance-main">
+      <div class="balance-content">
 
-        <span class="pink-star">
+        <span class="point-icon">
           ★
         </span>
 
@@ -160,24 +227,28 @@
   </section>
 
 
-  <!-- ウォーキングコース -->
+  <!-- =========================
+       コース
+  ========================== -->
   <section class="course-card">
 
-    <div class="course-heading">
+    <div class="course-header">
 
-      <div class="course-title-box">
+      <div class="course-info">
+
         <h2>
           飯浦海岸コース（島根県）
         </h2>
 
-        <span class="course-level">
+        <span>
           レベル1
         </span>
+
       </div>
 
 
       <button
-        class="course-list"
+        class="course-list-button"
         onclick="openModal('コース一覧','コース一覧画面は現在準備中です。')">
 
         コース一覧
@@ -188,78 +259,76 @@
     </div>
 
 
+    <!-- 実写コース -->
     <div
-      class="course-scene"
-      onclick="openModal('飯浦海岸コース','コース詳細画面は現在準備中です。')">
+      class="course-photo"
+      onclick="openModal('飯浦海岸コース','飯浦海岸コースの詳細画面は現在準備中です。')">
 
 
-      <!-- 空 -->
-      <div class="sun"></div>
-
-      <div class="cloud cloud-one"></div>
-      <div class="cloud cloud-two"></div>
-
-
-      <!-- 山 -->
-      <div class="mountain mountain-back"></div>
-      <div class="mountain mountain-front"></div>
-
-
-      <!-- 海 -->
-      <div class="sea"></div>
-
-
-      <!-- 砂浜 -->
-      <div class="beach"></div>
-
-
-      <!-- START -->
-      <div class="start">
-        START
-      </div>
-
-
-      <!-- キャラクター -->
-      <div class="walker">
-        🐰
-      </div>
-
-
-      <!-- コースライン -->
-      <div class="route-line">
-        <span>●</span>
-        <span>•</span>
-        <span>•</span>
-        <span>•</span>
-        <span>•</span>
-        <span>•</span>
-        <span>•</span>
-      </div>
+      <!-- 写真を少し暗くするレイヤー -->
+      <div class="photo-overlay"></div>
 
 
       <!-- 残り歩数 -->
-      <div class="remaining">
-        あと 2,950歩！
+      <div class="remaining-bubble">
+        <small>ゴールまで</small>
+        <strong>あと 2,950歩！</strong>
       </div>
 
 
-      <!-- ゴール -->
-      <div class="goal-star">
-        ★
+      <!-- ウォーキングルート -->
+      <div class="route">
+
+        <span class="route-dot dot1"></span>
+        <span class="route-dot dot2"></span>
+        <span class="route-dot dot3"></span>
+        <span class="route-dot dot4"></span>
+        <span class="route-dot dot5"></span>
+        <span class="route-dot dot6"></span>
+        <span class="route-dot dot7"></span>
+
       </div>
 
-      <div class="goal-text">
-        GOAL
+
+      <!-- START -->
+      <div class="start-area">
+
+        <span class="start-badge">
+          START
+        </span>
+
+        <img
+          src="rabbit.png"
+          alt="ウォーキングキャラクター"
+          class="rabbit">
+
+      </div>
+
+
+      <!-- GOAL -->
+      <div class="goal-area">
+
+        <span class="goal-star">
+          ★
+        </span>
+
+        <span class="goal-label">
+          GOAL
+        </span>
+
       </div>
 
     </div>
 
   </section>
 
+
 </main>
 
 
-<!-- ポップアップ -->
+<!-- =========================
+     モーダル
+========================== -->
 <div
   id="modal"
   class="modal"
@@ -269,23 +338,22 @@
 
     <button
       class="modal-x"
-      onclick="closeModal()"
-      aria-label="閉じる">
+      onclick="closeModal()">
+
       ×
+
     </button>
 
-    <h3 id="modal-title">
-      タイトル
-    </h3>
+    <h3 id="modal-title"></h3>
 
-    <p id="modal-message">
-      メッセージ
-    </p>
+    <p id="modal-message"></p>
 
     <button
-      class="modal-close-button"
+      class="modal-close"
       onclick="closeModal()">
+
       閉じる
+
     </button>
 
   </div>
