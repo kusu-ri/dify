@@ -3005,3 +3005,48 @@ body {
 .cart-icon {
   font-size: 25px !important;
 }
+/* =====================================
+   くじ引きを絶対に1行表示
+===================================== */
+
+.lottery-button {
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  gap: 3px !important;
+}
+
+
+/* くじアイコンを少しだけ小さく */
+.lottery-icon {
+  width: 27px !important;
+  height: 27px !important;
+
+  min-width: 27px !important;
+
+  font-size: 21px !important;
+
+  flex-shrink: 0 !important;
+}
+
+
+/* 「くじ引き」を必ず1行にする */
+.lottery-title,
+.lottery-text {
+  display: block !important;
+
+  width: auto !important;
+
+  min-width: max-content !important;
+
+  white-space: nowrap !important;
+
+  word-break: keep-all !important;
+
+  overflow-wrap: normal !important;
+
+  font-size: 18px !important;
+
+  line-height: 1 !important;
+
+  font-weight: 900 !important;
+}
