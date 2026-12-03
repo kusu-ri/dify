@@ -2539,3 +2539,113 @@ body {
 
   font-weight: 900 !important;
 }
+/* =====================================
+   文字をポップな丸文字へ変更
+===================================== */
+
+/* 全体 */
+body,
+button {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Maru Gothic Pro",
+    "Yu Gothic",
+    sans-serif !important;
+
+  font-weight: 700;
+}
+
+
+/* ----------------------
+   ロゴ
+---------------------- */
+
+.logo,
+.logo-main,
+.logo-walk {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Maru Gothic Pro",
+    sans-serif !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: 0.3px !important;
+}
+
+
+/* ----------------------
+   大きな見出し
+---------------------- */
+
+.steps-card h2,
+.balance-card h2,
+.course-title h2 {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Maru Gothic Pro",
+    sans-serif !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: 0.2px;
+}
+
+
+/* ----------------------
+   上部メニュー
+---------------------- */
+
+.lottery-title,
+.lottery-text,
+.menu-name {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Maru Gothic Pro",
+    sans-serif !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* ----------------------
+   数字
+---------------------- */
+
+.steps-number,
+.balance-number {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    sans-serif !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* ----------------------
+   その他文字
+---------------------- */
+
+.date,
+.steps-unit,
+.target,
+.balance-unit,
+.balance-note,
+.course-title span,
+.course-list-button,
+.remaining,
+.start-label,
+.goal-label {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Maru Gothic Pro",
+    sans-serif !important;
+
+  font-weight: 700;
+}
