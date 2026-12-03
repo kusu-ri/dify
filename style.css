@@ -3962,3 +3962,9 @@ body {
 
   font-weight: 900;
 }
+.total-steps {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
+  text-align: right;
+}
