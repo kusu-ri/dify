@@ -2871,3 +2871,137 @@ body {
 
   letter-spacing: -0.5px;
 }
+/* ==================================================
+   上部メニュー4列固定
+   くじ引き｜データ｜ミッション｜ポイント引換
+================================================== */
+
+.quick-menu {
+  width: 100% !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1.75fr)
+    minmax(0, 0.72fr)
+    minmax(0, 0.72fr)
+    minmax(0, 0.88fr) !important;
+
+  gap: 5px !important;
+
+  align-items: start !important;
+
+  margin-bottom: 14px !important;
+}
+
+
+/* 4つとも自分の列からはみ出さない */
+
+.quick-menu > * {
+  min-width: 0 !important;
+}
+
+
+/* ==================================================
+   くじ引き
+================================================== */
+
+.lottery-button {
+  width: 100% !important;
+
+  min-width: 0 !important;
+
+  height: 64px !important;
+
+  padding:
+    6px
+    8px !important;
+
+  gap: 5px !important;
+}
+
+
+.lottery-icon {
+  flex-shrink: 0 !important;
+
+  width: 31px !important;
+  height: 31px !important;
+
+  font-size: 23px !important;
+}
+
+
+.lottery-title,
+.lottery-text {
+  white-space: nowrap !important;
+
+  font-size: 18px !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* ==================================================
+   右側3アイコン
+================================================== */
+
+.menu-button {
+  width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  padding: 0 !important;
+}
+
+
+.round-icon {
+  flex-shrink: 0 !important;
+
+  width: 50px !important;
+  height: 50px !important;
+}
+
+
+/* データ・ミッション */
+
+.menu-name {
+  width: 100% !important;
+
+  margin-top: 3px !important;
+
+  text-align: center !important;
+
+  white-space: nowrap !important;
+
+  font-size: 12px !important;
+
+  font-weight: 800 !important;
+
+  line-height: 1.2 !important;
+}
+
+
+/* ポイント引換だけ4文字なので少し調整 */
+
+.exchange-name {
+  font-size: 10px !important;
+
+  letter-spacing: -0.5px !important;
+
+  white-space: nowrap !important;
+}
+
+
+/* カートを他アイコンと同じ存在感に */
+
+.cart-icon {
+  font-size: 25px !important;
+}
