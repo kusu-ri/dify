@@ -1,6 +1,12 @@
-/* ==========================
-   基本
-========================== */
+/* ============================================
+   ちょたまウォーク
+   Home Screen
+============================================ */
+
+
+/* ============================================
+   基本設定
+============================================ */
 
 * {
   box-sizing: border-box;
@@ -16,12 +22,13 @@ body {
   font-family:
     -apple-system,
     BlinkMacSystemFont,
-    "Segoe UI",
     "Hiragino Sans",
+    "Yu Gothic",
     "Noto Sans JP",
+    "Segoe UI",
     sans-serif;
 
-  background: #eaf8ff;
+  background: #e8f7fd;
 
   color: #0e3357;
 }
@@ -32,98 +39,109 @@ button {
 
 .app {
   width: 100%;
+
   max-width: 430px;
+
   min-height: 100vh;
 
   margin: 0 auto;
 
   padding:
-    14px
+    13px
     12px
     30px;
 
   background:
     linear-gradient(
       180deg,
-      #f2fbff 0%,
-      #e3f7ff 50%,
-      #dff4ff 100%
+      #effaff 0%,
+      #e5f8ff 55%,
+      #def4fc 100%
     );
 }
 
 
-/* ==========================
-   ロゴ
-========================== */
+
+/* ============================================
+   ヘッダー
+============================================ */
 
 .header {
   position: relative;
 
   display: flex;
+
   justify-content: center;
   align-items: center;
 
-  min-height: 51px;
+  min-height: 48px;
 
-  margin-bottom: 7px;
+  margin-bottom: 3px;
 }
+
 
 .logo {
   display: flex;
+
   align-items: center;
 
-  color: #062f5d;
+  font-family:
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic",
+    "Noto Sans JP",
+    sans-serif;
 
-  font-size: 22px;
+  font-size: 21px;
 
   font-weight: 900;
 
-  letter-spacing: -1.5px;
-
-  transform: rotate(-1deg);
+  letter-spacing: -1.3px;
 }
 
-.logo-chotama {
+
+.logo-main {
   color: #073563;
 }
 
-.logo-walk {
-  margin-left: 1px;
 
+.logo-walk {
   color: #079fd1;
 }
+
 
 .paw {
   display: inline-block;
 
-  margin-left: 6px;
+  margin-left: 7px;
 
-  color: #ff9e37;
+  color: #7a68c9;
 
   font-size: 18px;
 
-  transform: rotate(12deg);
+  transform:
+    rotate(-15deg);
 
   filter:
-    drop-shadow(
-      0 2px 1px rgba(0,0,0,.08)
-    );
+    saturate(.85);
 }
+
 
 .notification {
   position: absolute;
 
-  right: 5px;
-  top: 4px;
+  right: 4px;
+  top: 3px;
 
-  width: 38px;
-  height: 38px;
+  width: 39px;
+  height: 39px;
+
+  padding: 0;
 
   border: none;
 
   background: transparent;
 
-  color: #0a4970;
+  color: #07557d;
 
   font-size: 29px;
 
@@ -131,19 +149,20 @@ button {
 }
 
 
-/* ==========================
+
+/* ============================================
    上部機能
-========================== */
+============================================ */
 
 .quick-menu {
   display: grid;
 
   grid-template-columns:
     1.65fr
-    .7fr
-    .7fr;
+    .72fr
+    .72fr;
 
-  gap: 10px;
+  gap: 9px;
 
   align-items: center;
 
@@ -151,177 +170,208 @@ button {
 }
 
 
-/* くじ */
+
+/* ============================================
+   くじ引き
+============================================ */
 
 .lottery-button {
   position: relative;
 
   overflow: hidden;
 
-  height: 63px;
+  height: 57px;
 
   padding:
-    6px
-    8px;
+    5px
+    12px;
 
   border: none;
 
-  border-radius: 22px;
+  border-radius: 21px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  gap: 7px;
+  gap: 10px;
 
   background:
     linear-gradient(
       135deg,
-      #ff8c1b 0%,
-      #ffae17 52%,
-      #ffd13a 100%
+      #ff9221 0%,
+      #ffac18 55%,
+      #ffc532 100%
     );
 
   color: white;
 
   box-shadow:
-    0 6px 13px rgba(255,140,25,.25),
-    inset 0 1px 0 rgba(255,255,255,.35);
+    0 6px 13px
+    rgba(255, 147, 22, .23),
+    inset
+    0 1px 0
+    rgba(255,255,255,.35);
 
   cursor: pointer;
 
   transition:
-    transform .12s ease,
-    box-shadow .12s ease;
+    transform .12s ease;
 }
 
-.lottery-button::after {
-  content: "";
-
-  position: absolute;
-
-  top: -20px;
-  left: -65px;
-
-  width: 30px;
-  height: 110px;
-
-  background:
-    rgba(255,255,255,.28);
-
-  transform:
-    rotate(25deg);
-
-  animation:
-    lotteryShine 4s
-    ease-in-out
-    infinite;
-}
-
-@keyframes lotteryShine {
-
-  0%,
-  70% {
-    left: -65px;
-  }
-
-  90%,
-  100% {
-    left: 230px;
-  }
-
-}
 
 .lottery-button:active,
-.menu-button:active {
-  transform:
-    scale(.95);
+.menu-button:active,
+.course-list-button:active {
+  transform: scale(.96);
 }
 
-.lottery-machine {
-  position: relative;
-
-  width: 38px;
-  height: 38px;
-
-  border:
-    2px solid
-    rgba(255,255,255,.9);
-
-  border-radius: 50%;
-
-  background:
-    rgba(255,255,255,.18);
-}
-
-.lottery-body {
-  position: absolute;
-
-  left: 8px;
-  top: 4px;
-
-  font-size: 21px;
-
-  transform: rotate(45deg);
-}
-
-.lottery-ball {
-  position: absolute;
-
-  right: 3px;
-  top: 3px;
-
-  color: #fff5b0;
-
-  font-size: 9px;
-}
-
-.lottery-text {
-  display: flex;
-  flex-direction: column;
-
-  text-align: left;
-}
-
-.lottery-text small {
-  margin-bottom: -2px;
-
-  font-size: 8px;
-
-  font-weight: 700;
-
-  opacity: .9;
-}
-
-.lottery-text strong {
-  font-size: 17px;
-
-  font-weight: 900;
-}
 
 .sparkle {
   position: absolute;
 
-  color: #fff9ad;
+  color: #fff5a5;
 
-  font-size: 12px;
+  font-size: 11px;
 }
 
-.sparkle-left {
-  left: 7px;
-  top: 7px;
+
+.sparkle-one {
+  left: 8px;
+  top: 6px;
 }
 
-.sparkle-right {
+
+.sparkle-two {
   right: 8px;
-  bottom: 8px;
+  bottom: 6px;
 }
 
 
-/* データ / ミッション */
+.garapon {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+}
+
+
+.garapon-box {
+  position: absolute;
+
+  left: 4px;
+  top: 2px;
+
+  width: 31px;
+  height: 29px;
+
+  border:
+    2px solid white;
+
+  border-radius: 7px;
+
+  background:
+    rgba(255,255,255,.13);
+}
+
+
+.garapon-circle {
+  position: absolute;
+
+  left: 6px;
+  top: 4px;
+
+  width: 15px;
+  height: 15px;
+
+  border:
+    2px solid white;
+
+  border-radius: 50%;
+}
+
+
+.garapon-center {
+  position: absolute;
+
+  left: 11px;
+  top: 9px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: white;
+}
+
+
+.garapon-handle {
+  position: absolute;
+
+  right: 0;
+  top: 13px;
+
+  width: 12px;
+  height: 3px;
+
+  border-radius: 3px;
+
+  background: white;
+
+  transform: rotate(-15deg);
+}
+
+
+.garapon-leg {
+  position: absolute;
+
+  bottom: 3px;
+
+  width: 3px;
+  height: 12px;
+
+  border-radius: 3px;
+
+  background: white;
+}
+
+
+.leg-left {
+  left: 11px;
+
+  transform: rotate(10deg);
+}
+
+
+.leg-right {
+  left: 26px;
+
+  transform: rotate(-10deg);
+}
+
+
+.lottery-text {
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  letter-spacing: .4px;
+}
+
+
+
+/* ============================================
+   データ・ミッション共通
+============================================ */
 
 .menu-button {
-  border: 0;
+  border: none;
 
   padding: 0;
 
@@ -333,13 +383,14 @@ button {
 
   align-items: center;
 
-  color: #173951;
+  color: #123957;
 
   cursor: pointer;
 
   transition:
     transform .12s ease;
 }
+
 
 .round-icon {
   position: relative;
@@ -351,112 +402,176 @@ button {
 
   display: flex;
 
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   border-radius: 50%;
 
   background: white;
 
   box-shadow:
-    0 4px 10px
-    rgba(12,116,166,.13);
+    0 4px 9px
+    rgba(21, 108, 150, .12);
 }
 
-.data-round {
-  border:
-    2px solid
-    #77d8f4;
-}
 
-.mission-round {
-  border:
-    2px solid
-    #ffc066;
-}
-
-.menu-label {
+.menu-name {
   font-size: 11px;
 
   font-weight: 800;
 }
 
 
-/* 歩数データ */
 
-.shoe-mini {
-  position: absolute;
+/* ============================================
+   データアイコン
+============================================ */
 
-  left: 4px;
-  bottom: 5px;
-
-  font-size: 15px;
-
-  transform:
-    rotate(-15deg);
+.data-round {
+  border:
+    2px solid
+    #58cdec;
 }
 
-.mini-chart {
+
+.data-chart {
+  position: relative;
+
+  width: 30px;
+  height: 27px;
+}
+
+
+.axis-y {
   position: absolute;
 
-  right: 6px;
-  bottom: 8px;
+  left: 2px;
+  bottom: 2px;
 
-  display: flex;
-
-  align-items: flex-end;
-
-  gap: 2px;
-
+  width: 2px;
   height: 23px;
+
+  border-radius: 3px;
+
+  background: #2782ae;
 }
 
-.mini-chart i {
-  width: 4px;
 
-  display: block;
+.axis-x {
+  position: absolute;
+
+  left: 2px;
+  bottom: 2px;
+
+  width: 27px;
+  height: 2px;
+
+  border-radius: 3px;
+
+  background: #2782ae;
+}
+
+
+.bar {
+  position: absolute;
+
+  bottom: 4px;
+
+  width: 4px;
 
   border-radius:
     2px 2px 0 0;
 
   background:
     linear-gradient(
-      #26c5e9,
-      #078acb
+      180deg,
+      #25cee6,
+      #1497d6
     );
 }
 
-.mini-chart i:nth-child(1) {
-  height: 9px;
-}
 
-.mini-chart i:nth-child(2) {
-  height: 15px;
-}
+.bar-1 {
+  left: 6px;
 
-.mini-chart i:nth-child(3) {
-  height: 23px;
+  height: 7px;
 }
 
 
-/* ミッション */
+.bar-2 {
+  left: 12px;
+
+  height: 12px;
+}
+
+
+.bar-3 {
+  left: 18px;
+
+  height: 16px;
+}
+
+
+.bar-4 {
+  left: 24px;
+
+  height: 22px;
+}
+
+
+.graph-line {
+  position: absolute;
+
+  left: 6px;
+  top: 12px;
+
+  width: 21px;
+  height: 2px;
+
+  border-radius: 4px;
+
+  background: #ff9a32;
+
+  transform:
+    rotate(-24deg);
+
+  transform-origin:
+    left center;
+}
+
+
+
+/* ============================================
+   ミッション
+============================================ */
+
+.mission-round {
+  border:
+    2px solid
+    #ffba55;
+}
+
 
 .clipboard {
   position: relative;
 
-  width: 25px;
-  height: 30px;
+  width: 27px;
+  height: 31px;
 
-  padding-top: 8px;
+  padding:
+    8px 3px 2px;
 
-  border: 2px solid #ff9c27;
+  border:
+    2px solid
+    #ef9228;
 
   border-radius: 4px;
 
-  background: #fffaf2;
+  background: #fffdf9;
 }
 
-.clip-top {
+
+.clipboard-top {
   position: absolute;
 
   top: -5px;
@@ -465,64 +580,83 @@ button {
   width: 11px;
   height: 7px;
 
-  border: 2px solid #ff9c27;
+  border:
+    2px solid
+    #ef9228;
 
-  border-radius: 4px;
+  border-radius:
+    4px 4px 2px 2px;
 
   background: white;
 }
 
-.check-line {
-  height: 9px;
+
+.task-row {
+  height: 6px;
 
   display: flex;
+
   align-items: center;
 
-  padding:
-    0 3px;
-
-  color: #ff8d1e;
-
-  font-size: 8px;
+  gap: 2px;
 }
 
-.check-line b {
-  width: 8px;
+
+.task-check {
+  width: 7px;
+  height: 7px;
+
+  border:
+    1px solid
+    #ee9028;
+
+  border-radius: 1px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #e88316;
+
+  font-size: 6px;
+
+  line-height: 1;
 }
 
-.check-line i {
-  display: block;
 
+.task-line {
   flex: 1;
 
   height: 2px;
 
-  border-radius: 2px;
+  border-radius: 4px;
 
-  background: #ffc875;
+  background: #ffc778;
 }
 
 
-/* ==========================
+
+/* ============================================
    共通カード
-========================== */
+============================================ */
 
 .card {
   background:
     rgba(255,255,255,.98);
 
-  border-radius:
-    18px;
+  border-radius: 18px;
 
   box-shadow:
-    0 5px 15px
-    rgba(33,119,158,.08);
+    0 5px 14px
+    rgba(31, 120, 160, .08);
 }
 
 
-/* ==========================
+
+/* ============================================
    今日の歩数
-========================== */
+============================================ */
 
 .steps-card {
   padding:
@@ -533,14 +667,18 @@ button {
   margin-bottom: 10px;
 }
 
+
 .steps-card h2,
 .balance-card h2 {
   margin: 0;
+
+  color: #0d3459;
 
   font-size: 16px;
 
   font-weight: 900;
 }
+
 
 .date {
   text-align: center;
@@ -552,23 +690,26 @@ button {
   font-weight: 700;
 }
 
+
 .steps-main {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
   min-height: 61px;
 
-  gap: 8px;
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
 }
 
-.big-shoe {
-  font-size: 40px;
+
+.shoe-icon {
+  font-size: 38px;
 
   transform:
     rotate(-10deg);
 }
+
 
 .steps-number {
   color: #062e5e;
@@ -580,21 +721,26 @@ button {
   letter-spacing: -2px;
 }
 
+
 .steps-unit {
   margin-top: 21px;
 
-  font-size: 17px;
+  color: #0b3b64;
+
+  font-size: 16px;
 
   font-weight: 900;
 }
 
-.progress-row {
+
+.progress-area {
   display: flex;
 
   align-items: center;
 
   gap: 9px;
 }
+
 
 .progress-track {
   overflow: hidden;
@@ -605,12 +751,12 @@ button {
 
   border-radius: 20px;
 
-  background: #e2edf2;
+  background: #e1edf2;
 }
 
-.progress-current {
-  width: 25.625%;
 
+.progress-value {
+  width: 25.625%;
   height: 100%;
 
   border-radius: 20px;
@@ -618,15 +764,16 @@ button {
   background:
     linear-gradient(
       90deg,
-      #15d0e1,
-      #1f9dec
+      #16c9df,
+      #20a3ed
     );
 }
+
 
 .target {
   flex-shrink: 0;
 
-  color: #587084;
+  color: #557084;
 
   font-size: 10px;
 
@@ -634,9 +781,10 @@ button {
 }
 
 
-/* ==========================
+
+/* ============================================
    たまぽ / ポイント
-========================== */
+============================================ */
 
 .balance-grid {
   display: grid;
@@ -649,6 +797,7 @@ button {
   margin-bottom: 11px;
 }
 
+
 .balance-card {
   min-width: 0;
 
@@ -658,7 +807,8 @@ button {
     10px;
 }
 
-.balance-content {
+
+.balance-main {
   display: flex;
 
   align-items: center;
@@ -667,6 +817,7 @@ button {
 
   white-space: nowrap;
 }
+
 
 .coin {
   width: 31px;
@@ -685,7 +836,7 @@ button {
 
   border:
     3px solid
-    #ffdf69;
+    #ffe16f;
 
   color: white;
 
@@ -696,49 +847,60 @@ button {
   box-shadow:
     inset
     0 0 0 2px
-    #eba600;
+    #eaa500;
 }
 
-.point-icon {
-  width: 31px;
-  height: 31px;
+
+
+/* ピンク星は現在の良いデザインを維持 */
+
+.pink-point {
+  width: 32px;
+  height: 32px;
 
   margin-right: 8px;
 
   display: inline-flex;
 
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   border-radius: 50%;
 
-  background: #ffd8e7;
+  background:
+    #ffd8e7;
 
-  color: #ff5e8b;
+  color:
+    #ff5e8b;
 
   font-size: 21px;
 }
 
+
 .balance-number {
-  color: #0b3159;
+  color: #0c325a;
 
   font-size: 23px;
 
   font-weight: 900;
 }
 
+
 .balance-unit {
   margin-left: 3px;
+
+  color: #163c5b;
 
   font-size: 11px;
 
   font-weight: 800;
 }
 
+
 .balance-note {
   margin-top: 9px;
 
-  color: #667d91;
+  color: #657d90;
 
   font-size: 9px;
 
@@ -746,9 +908,10 @@ button {
 }
 
 
-/* ==========================
-   コース
-========================== */
+
+/* ============================================
+   仮想コース
+============================================ */
 
 .course-card {
   overflow: hidden;
@@ -759,8 +922,12 @@ button {
 
   box-shadow:
     0 6px 17px
-    rgba(24,105,143,.15);
+    rgba(25, 103, 142, .15);
 }
+
+
+
+/* コースヘッダー */
 
 .course-header {
   display: flex;
@@ -775,34 +942,41 @@ button {
   background:
     linear-gradient(
       100deg,
-      #20b6df,
-      #44c4e7
+      #20b5df,
+      #41c1e5
     );
 
   color: white;
 }
 
-.course-info h2 {
+
+.course-title h2 {
   margin:
-    0 0 2px;
+    0 0 3px;
+
+  color: white;
 
   font-size: 17px;
 
   font-weight: 900;
 }
 
-.course-info span {
+
+.course-title span {
+  color: white;
+
   font-size: 12px;
 
   font-weight: 800;
 }
+
 
 .course-list-button {
   flex-shrink: 0;
 
   border: none;
 
-  border-radius: 20px;
+  border-radius: 18px;
 
   padding:
     7px
@@ -818,20 +992,24 @@ button {
 
   box-shadow:
     0 2px 7px
-    rgba(0,60,100,.13);
+    rgba(0, 60, 100, .13);
 
   cursor: pointer;
 }
 
 
-/* 実写背景 */
+
+/* ============================================
+   飯浦海岸の実写
+============================================ */
 
 .course-photo {
   position: relative;
 
   overflow: hidden;
 
-  height: 265px;
+  width: 100%;
+  height: 250px;
 
   background-image:
     url("course.jpg");
@@ -839,12 +1017,16 @@ button {
   background-position:
     center center;
 
+  background-repeat:
+    no-repeat;
+
   background-size:
     cover;
 
   cursor: pointer;
 }
 
+
 .photo-overlay {
   position: absolute;
 
@@ -853,344 +1035,104 @@ button {
   background:
     linear-gradient(
       180deg,
-      rgba(3,45,67,.02) 0%,
-      rgba(3,45,67,.05) 45%,
-      rgba(3,45,67,.20) 100%
-    );
-}
-
-
-/* ウサギ */
-
-.start-area {
-  position: absolute;
-
-  left: 10px;
-  bottom: 7px;
-
-  z-index: 5;
-
-  width: 110px;
-  height: 155px;
-}
-
-.rabbit {
-  position: absolute;
-
-  left: 4px;
-  bottom: 0;
-
-  width: 100px;
-  height: auto;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(
-      0 5px 4px
-      rgba(0,0,0,.30)
-    );
-}
-
-.start-badge {
-  position: absolute;
-
-  z-index: 10;
-
-  left: 0;
-  bottom: 4px;
-
-  padding:
-    4px 7px;
-
-  border-radius: 10px;
-
-  background:
-    rgba(255,255,255,.9);
-
-  color: #116d9d;
-
-  font-size: 10px;
-
-  font-weight: 900;
-
-  box-shadow:
-    0 2px 5px
-    rgba(0,0,0,.15);
-}
-
-
-/* ルート */
-
-.route {
-  position: absolute;
-
-  z-index: 4;
-
-  left: 92px;
-  right: 47px;
-  bottom: 35px;
-
-  height: 30px;
-}
-
-.route-dot {
-  position: absolute;
-
-  width: 9px;
-  height: 9px;
-
-  border-radius: 50%;
-
-  background: #ffd437;
-
-  border:
-    2px solid
-    rgba(255,255,255,.9);
-
-  box-shadow:
-    0 2px 3px
-    rgba(0,0,0,.20);
-}
-
-.dot1 { left: 0%;   top: 14px; }
-.dot2 { left: 16%;  top: 11px; }
-.dot3 { left: 32%;  top: 9px; }
-.dot4 { left: 48%;  top: 5px; }
-.dot5 { left: 64%;  top: 8px; }
-.dot6 { left: 80%;  top: 4px; }
-.dot7 { left: 96%;  top: 0; }
-
-
-/* 残り歩数 */
-
-.remaining-bubble {
-  position: absolute;
-
-  z-index: 8;
-
-  right: 16px;
-  top: 15px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  padding:
-    8px
-    12px;
-
-  border:
-    2px solid
-    #ffad20;
-
-  border-radius:
-    16px;
-
-  background:
-    rgba(255,255,255,.96);
-
-  box-shadow:
-    0 4px 10px
-    rgba(0,0,0,.16);
-
-  color:
-    #ff811d;
-}
-
-.remaining-bubble small {
-  color: #667889;
-
-  font-size: 8px;
-
-  font-weight: 700;
-}
-
-.remaining-bubble strong {
-  font-size: 14px;
-
-  font-weight: 900;
-}
-
-
-/* ゴール */
-
-.goal-area {
-  position: absolute;
-
-  z-index: 7;
-
-  right: 7px;
-  bottom: 2px;
-
-  width: 60px;
-
-  text-align: center;
-}
-
-.goal-star {
-  display: block;
-
-  color: #ffd426;
-
-  font-size: 55px;
-
-  line-height: .9;
-
-  text-shadow:
-    0 3px 3px
-    rgba(90,60,0,.3);
-}
-
-.goal-label {
-  display: inline-block;
-
-  margin-top: 2px;
-
-  padding:
-    3px 6px;
-
-  border-radius: 8px;
-
-  background:
-    rgba(255,255,255,.9);
-
-  color: #15698e;
-
-  font-size: 10px;
-
-  font-weight: 900;
-}
-
-
-/* ========================================
-   仮想コース 修正版
-======================================== */
-
-/* コース全体 */
-.course-card {
-  overflow: hidden;
-  border-radius: 20px;
-  background: #ffffff;
-
-  box-shadow:
-    0 5px 15px rgba(26, 117, 160, 0.14);
-}
-
-
-/* コース写真 */
-.course-photo {
-  position: relative;
-
-  width: 100%;
-  height: 250px;
-
-  overflow: hidden;
-
-  background-image: url("./course.jpg");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-
-  cursor: pointer;
-}
-
-
-/* 写真は暗くしすぎない */
-.photo-overlay {
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 40, 70, 0.00) 0%,
-      rgba(0, 40, 70, 0.02) 50%,
-      rgba(0, 40, 70, 0.12) 100%
+      rgba(0, 45, 70, 0) 0%,
+      rgba(0, 45, 70, .01) 50%,
+      rgba(0, 45, 70, .12) 100%
     );
 
   pointer-events: none;
 }
 
 
-/* START＋キャラクター */
+
+/* ============================================
+   ウサギ・START
+============================================ */
+
 .start-area {
   position: absolute;
 
-  left: 12px;
+  left: 19px;
   bottom: 8px;
 
-  z-index: 6;
+  z-index: 7;
 
-  width: 95px;
-  height: 130px;
+  width: 82px;
+  height: 120px;
 
   pointer-events: none;
 }
 
 
-/* ウサギ */
 .rabbit {
   position: absolute;
 
-  left: 5px;
-  bottom: 12px;
+  left: 2px;
+  bottom: 9px;
 
-  width: 76px !important;
-  height: 112px !important;
+  width: 72px;
+  height: 105px;
 
-  max-width: 76px !important;
-  max-height: 112px !important;
+  max-width: 72px;
+  max-height: 105px;
 
   object-fit: contain;
 
   filter:
     drop-shadow(
-      0 4px 4px rgba(0, 0, 0, 0.28)
+      0 4px 4px
+      rgba(0,0,0,.25)
     );
 }
 
 
-/* START */
-.start-badge {
+.start-label {
   position: absolute;
 
-  left: 1px;
+  left: -8px;
   bottom: 0;
 
-  z-index: 7;
-
-  padding: 4px 8px;
+  padding:
+    4px
+    8px;
 
   border-radius: 12px;
 
-  background: rgba(255, 255, 255, 0.94);
+  background:
+    rgba(255,255,255,.95);
 
   color: #116d9d;
 
   font-size: 10px;
+
   font-weight: 900;
 
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.18);
+    0 2px 6px
+    rgba(0,0,0,.16);
 }
 
 
-/* 点線ルート */
-.route {
+
+/* ============================================
+   仮想ルート
+============================================ */
+
+.walking-route {
   position: absolute;
 
-  z-index: 5;
+  z-index: 6;
 
-  left: 85px;
-  right: 48px;
-  bottom: 40px;
+  left: 93px;
+  right: 63px;
+  bottom: 42px;
 
-  height: 40px;
+  height: 44px;
+
+  pointer-events: none;
 }
 
 
-/* 黄色い丸 */
 .route-dot {
   position: absolute;
 
@@ -1199,56 +1141,71 @@ button {
 
   border-radius: 50%;
 
-  background: #ffd52c;
+  background: #ffd52d;
 
-  border: 2px solid #ffffff;
+  border:
+    2px solid
+    white;
 
   box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.25);
+    0 2px 5px
+    rgba(0,0,0,.25);
 }
 
 
-.dot1 {
+/* 海岸に沿って緩やかに進む */
+
+.route-1 {
   left: 0%;
-  top: 19px;
+  top: 28px;
 }
 
-.dot2 {
+
+.route-2 {
   left: 16%;
-  top: 15px;
+  top: 22px;
 }
 
-.dot3 {
+
+.route-3 {
   left: 32%;
-  top: 12px;
+  top: 17px;
 }
 
-.dot4 {
+
+.route-4 {
   left: 48%;
-  top: 15px;
+  top: 13px;
 }
 
-.dot5 {
+
+.route-5 {
   left: 64%;
   top: 10px;
 }
 
-.dot6 {
+
+.route-6 {
   left: 80%;
-  top: 5px;
+  top: 6px;
 }
 
-.dot7 {
+
+.route-7 {
   left: 96%;
-  top: 0;
+  top: 2px;
 }
 
 
-/* ゴール */
+
+/* ============================================
+   GOAL
+============================================ */
+
 .goal-area {
   position: absolute;
 
-  right: 8px;
+  right: 14px;
   bottom: 7px;
 
   z-index: 7;
@@ -1260,59 +1217,79 @@ button {
   pointer-events: none;
 }
 
+
 .goal-star {
   display: block;
 
   color: #ffd426;
 
-  font-size: 50px;
-  line-height: 0.85;
+  font-size: 47px;
+
+  line-height: .85;
 
   text-shadow:
-    0 3px 3px rgba(90, 60, 0, 0.28);
+    0 3px 3px
+    rgba(90, 60, 0, .28);
 }
+
 
 .goal-label {
   display: inline-block;
 
   margin-top: 6px;
 
-  padding: 3px 7px;
+  padding:
+    3px
+    7px;
 
   border-radius: 10px;
 
-  background: rgba(255, 255, 255, 0.94);
+  background:
+    rgba(255,255,255,.95);
 
   color: #15698e;
 
   font-size: 10px;
+
   font-weight: 900;
 }
 
 
-/* 残り歩数 */
-.remaining-bubble {
+
+/* ============================================
+   残り歩数
+============================================ */
+
+.remaining {
   position: absolute;
 
   z-index: 8;
 
-  right: 14px;
+  right: 16px;
   top: 15px;
 
-  padding: 8px 12px;
+  padding:
+    8px
+    12px;
 
-  border: 2px solid #ffad20;
+  border:
+    2px solid
+    #ffad20;
+
   border-radius: 16px;
 
-  background: rgba(255, 255, 255, 0.96);
+  background:
+    rgba(255,255,255,.96);
 
   box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.16);
+    0 4px 10px
+    rgba(0,0,0,.16);
 
   color: #ff811d;
 }
 
-.remaining-bubble small {
+
+.remaining small {
   display: block;
 
   margin-bottom: 1px;
@@ -1320,19 +1297,24 @@ button {
   color: #65798b;
 
   font-size: 8px;
+
   font-weight: 700;
 }
 
-.remaining-bubble strong {
+
+.remaining strong {
   display: block;
 
   font-size: 14px;
+
   font-weight: 900;
 }
 
-/* ==========================
+
+
+/* ============================================
    モーダル
-========================== */
+============================================ */
 
 .modal {
   position: fixed;
@@ -1341,4 +1323,145 @@ button {
 
   z-index: 100;
 
-  display
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background:
+    rgba(4,31,52,.45);
+
+  backdrop-filter:
+    blur(3px);
+}
+
+
+.modal.show {
+  display: flex;
+}
+
+
+.modal-box {
+  position: relative;
+
+  width: 100%;
+  max-width: 340px;
+
+  padding:
+    28px
+    22px
+    20px;
+
+  border-radius: 22px;
+
+  background: white;
+
+  text-align: center;
+
+  box-shadow:
+    0 20px 50px
+    rgba(0,0,0,.20);
+}
+
+
+.modal-box h3 {
+  margin:
+    0 0 13px;
+
+  color: #123553;
+
+  font-size: 21px;
+}
+
+
+.modal-box p {
+  margin:
+    0 0 22px;
+
+  color: #5d7487;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+.modal-x {
+  position: absolute;
+
+  right: 12px;
+  top: 8px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #718697;
+
+  font-size: 26px;
+
+  cursor: pointer;
+}
+
+
+.modal-close {
+  width: 100%;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #15c7e5,
+      #239be9
+    );
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 850;
+
+  cursor: pointer;
+}
+
+
+
+/* ============================================
+   小型端末
+============================================ */
+
+@media (max-width: 360px) {
+
+  .app {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+
+  .logo {
+    font-size: 19px;
+  }
+
+
+  .steps-number {
+    font-size: 43px;
+  }
+
+
+  .balance-number {
+    font-size: 20px;
+  }
+
+
+  .course-title h2 {
+    font-size: 15px;
+  }
+
+}
