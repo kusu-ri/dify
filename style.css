@@ -2051,3 +2051,20 @@ button {
   filter:
     saturate(.85);
 }
+/* =====================================
+   ⑧ 通知ベル
+===================================== */
+
+.notification {
+  font-size: 22px !important;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  filter:
+    drop-shadow(
+      0 2px 2px rgba(0,0,0,.10)
+    );
+}
