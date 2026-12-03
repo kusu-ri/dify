@@ -351,145 +351,141 @@
 
 
 
-  <!-- ==============================
-       仮想ウォーキングコース
-  =============================== -->
+<!-- ==============================
+     仮想ウォーキングコース
+=============================== -->
 
-  <section class="course-card">
-
-
-    <!-- コースヘッダー -->
-
-    <div class="course-header">
-
-      <div class="course-title">
-
-        <h2>
-          飯浦海岸コース（島根県）
-        </h2>
-
-        <span>
-          レベル1
-        </span>
-
-      </div>
+<section class="walk-course-card">
 
 
-  <div class="course-progress-badge">
+  <!-- 上部情報エリア -->
 
-  <span class="lap">
-    2周目
-  </span>
+  <div class="walk-course-header">
 
-  <span class="divider"></span>
+    <div class="walk-course-info">
 
-  <span class="course-count">
-    <strong>1</strong>
-    <span>/</span>
-    <strong>4</strong>
-  </span>
+      <h2>
+        飯浦海岸コース（島根県）
+      </h2>
 
-</div>
-
-
-    <!-- 実写コース -->
-
-    <div
-      class="course-photo"
-      onclick="openModal(
-        '飯浦海岸コース',
-        '飯浦海岸コースの詳細画面は現在準備中です。'
-      )"
-    >
-
-
-      <!-- 写真上の薄い補正 -->
-
-      <div class="photo-overlay">
-      </div>
-
-
-
-      <!-- 残り歩数 -->
-
-      <div class="remaining">
-
-        <small>
-          ゴールまで
-        </small>
-
-        <strong>
-          あと 2,950歩！
-        </strong>
-
-      </div>
-
-
-
-      <!-- START -->
-
-      <div class="start-area">
-
-        <img
-          class="rabbit"
-          src="rabbit.png"
-          alt="ちょたまウォークのキャラクター"
-        >
-
-        <span class="start-label">
-          START
-        </span>
-
-      </div>
-
-
-
-      <!-- 仮想ルート -->
-
-      <div class="walking-route">
-
-        <span class="route-dot route-1">
-        </span>
-
-        <span class="route-dot route-2">
-        </span>
-
-        <span class="route-dot route-3">
-        </span>
-
-        <span class="route-dot route-4">
-        </span>
-
-        <span class="route-dot route-5">
-        </span>
-
-        <span class="route-dot route-6">
-        </span>
-
-        <span class="route-dot route-7">
-        </span>
-
-      </div>
-
-
-
-      <!-- GOAL -->
-
-      <div class="goal-area">
-
-        <span class="goal-star">
-          ★
-        </span>
-
-        <span class="goal-label">
-          GOAL
-        </span>
-
-      </div>
+      <span class="walk-level">
+        レベル1
+      </span>
 
     </div>
 
-  </section>
+
+    <!-- 周回・コース進捗 -->
+
+    <div class="walk-progress-status">
+
+      <span class="walk-lap">
+        2周目
+      </span>
+
+      <span class="walk-status-divider">
+      </span>
+
+      <span class="walk-course-number">
+
+        <strong>1</strong>
+
+        <span>/</span>
+
+        <strong>4</strong>
+
+      </span>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 実写コース部分 -->
+
+  <div
+    class="walk-course-photo"
+    onclick="openModal(
+      '飯浦海岸コース',
+      '飯浦海岸コースの詳細画面は現在準備中です。'
+    )"
+  >
+
+
+    <!-- 残り歩数 -->
+
+    <div class="walk-remaining">
+
+      <small>
+        ゴールまで
+      </small>
+
+      <strong>
+        あと 2,950歩！
+      </strong>
+
+    </div>
+
+
+
+    <!-- ウサギ -->
+
+    <div class="walk-character-area">
+
+      <img
+        class="walk-rabbit"
+        src="rabbit.png"
+        alt="ちょたまウォークのキャラクター"
+      >
+
+      <span class="walk-start">
+        START
+      </span>
+
+    </div>
+
+
+
+    <!-- 歩行ルート -->
+
+    <div class="walk-route">
+
+      <span class="walk-dot walk-dot-1"></span>
+
+      <span class="walk-dot walk-dot-2"></span>
+
+      <span class="walk-dot walk-dot-3"></span>
+
+      <span class="walk-dot walk-dot-4"></span>
+
+      <span class="walk-dot walk-dot-5"></span>
+
+      <span class="walk-dot walk-dot-6"></span>
+
+      <span class="walk-dot walk-dot-7"></span>
+
+    </div>
+
+
+
+    <!-- ゴール -->
+
+    <div class="walk-goal">
+
+      <span class="walk-goal-star">
+        ★
+      </span>
+
+      <span class="walk-goal-label">
+        GOAL
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
 
 </main>
 
