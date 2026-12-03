@@ -1465,3 +1465,100 @@ button {
   }
 
 }
+/* =====================================
+   ① くじ引き 修正版
+===================================== */
+
+.lottery-button {
+  position: relative;
+
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 6px 16px;
+
+  border: none;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff921c 0%,
+      #ffac18 55%,
+      #ffc936 100%
+    );
+
+  box-shadow:
+    0 6px 14px rgba(255, 150, 20, 0.25);
+
+  color: white;
+
+  cursor: pointer;
+}
+
+
+.lottery-icon {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  font-size: 26px;
+
+  filter:
+    drop-shadow(
+      0 2px 2px rgba(130, 70, 0, 0.18)
+    );
+}
+
+
+.lottery-title {
+  position: relative;
+
+  z-index: 2;
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: 0.5px;
+
+  text-shadow:
+    0 1px 2px rgba(160, 80, 0, 0.15);
+}
+
+
+.sparkle {
+  position: absolute;
+
+  color: #fff8af;
+
+  font-size: 12px;
+}
+
+
+.sparkle-one {
+  left: 8px;
+  top: 7px;
+}
+
+
+.sparkle-two {
+  right: 8px;
+  bottom: 7px;
+}
