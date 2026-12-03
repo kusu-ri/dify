@@ -2801,3 +2801,73 @@ body {
     sans-serif !important;
 
 }
+/* =========================================
+   ポイント引換追加
+========================================= */
+
+/* 上部を4機能にする */
+
+.quick-menu {
+  grid-template-columns:
+    1.55fr
+    0.68fr
+    0.68fr
+    0.78fr !important;
+
+  gap: 7px !important;
+}
+
+
+/* ポイント引換の丸 */
+
+.exchange-round {
+  border:
+    2px solid
+    #f6a64c !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #fff9f0
+    ) !important;
+}
+
+
+/* カート */
+
+.cart-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: 27px;
+
+  line-height: 1;
+
+  transform:
+    translateY(-1px);
+
+  filter:
+    drop-shadow(
+      0 2px 1px
+      rgba(100,80,30,.10)
+    );
+}
+
+
+/* ポイント引換の文字 */
+
+.exchange-name {
+  white-space: nowrap;
+
+  font-size: 11px !important;
+
+  font-weight: 800 !important;
+
+  letter-spacing: -0.5px;
+}
