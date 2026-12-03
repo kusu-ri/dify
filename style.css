@@ -3478,3 +3478,487 @@ body {
 
   max-width: none !important;
 }
+/* ==================================================
+   仮想ウォーキングコース V2
+   過去CSSと完全分離
+================================================== */
+
+
+/* ===============================================
+   カード全体
+=============================================== */
+
+.walk-course-card {
+  display: block;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  margin-top: 0;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 7px 18px
+    rgba(25, 103, 142, 0.15);
+}
+
+
+
+/* ===============================================
+   青いヘッダー
+=============================================== */
+
+.walk-course-header {
+  display: flex;
+
+  width: 100%;
+
+  min-height: 82px;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding:
+    12px
+    14px;
+
+  background:
+    linear-gradient(
+      105deg,
+      #19afd8 0%,
+      #38c0e2 100%
+    );
+
+  color: white;
+}
+
+
+
+/* 左側 */
+
+.walk-course-info {
+  min-width: 0;
+
+  flex: 1;
+}
+
+
+.walk-course-info h2 {
+  margin:
+    0 0 5px;
+
+  color: white;
+
+  font-family:
+    "M PLUS Rounded 1c",
+    sans-serif;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  line-height: 1.25;
+
+  white-space: nowrap;
+}
+
+
+.walk-level {
+  display: block;
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+
+
+/* ===============================================
+   右側ステータス
+=============================================== */
+
+.walk-progress-status {
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding:
+    8px
+    10px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.75);
+
+  border-radius: 15px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 3px 8px
+    rgba(0,80,120,.13);
+
+  white-space: nowrap;
+}
+
+
+.walk-lap {
+  color: #087ca7;
+
+  font-size: 11px;
+
+  font-weight: 900;
+}
+
+
+.walk-status-divider {
+  display: block;
+
+  width: 1px;
+  height: 19px;
+
+  background: #cee9f1;
+}
+
+
+.walk-course-number {
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 2px;
+
+  color: #0a587d;
+}
+
+
+.walk-course-number strong {
+  font-size: 15px;
+
+  font-weight: 900;
+}
+
+
+.walk-course-number span {
+  color: #90acb8;
+
+  font-size: 10px;
+
+  font-weight: 800;
+}
+
+
+
+/* ===============================================
+   写真
+=============================================== */
+
+.walk-course-photo {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  height: 250px;
+
+  overflow: hidden;
+
+  background-image:
+    url("course.jpg");
+
+  background-repeat:
+    no-repeat;
+
+  background-position:
+    center center;
+
+  background-size:
+    cover;
+
+  cursor: pointer;
+}
+
+
+
+/* ===============================================
+   残り歩数
+=============================================== */
+
+.walk-remaining {
+  position: absolute;
+
+  z-index: 20;
+
+  right: 15px;
+
+  top: 15px;
+
+  padding:
+    8px
+    12px;
+
+  border:
+    2px solid
+    #ffad20;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 4px 10px
+    rgba(0,0,0,.16);
+
+  color: #ff811d;
+}
+
+
+.walk-remaining small {
+  display: block;
+
+  margin-bottom: 1px;
+
+  color: #64788b;
+
+  font-size: 9px;
+
+  font-weight: 700;
+}
+
+
+.walk-remaining strong {
+  display: block;
+
+  font-size: 15px;
+
+  font-weight: 900;
+}
+
+
+
+/* ===============================================
+   キャラクター
+=============================================== */
+
+.walk-character-area {
+  position: absolute;
+
+  z-index: 12;
+
+  left: 13px;
+
+  bottom: 8px;
+
+  width: 100px;
+
+  height: 130px;
+}
+
+
+.walk-rabbit {
+  position: absolute;
+
+  left: 18px;
+
+  bottom: 8px;
+
+  width: 79px;
+
+  height: 115px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 4px
+      rgba(0,0,0,.25)
+    );
+}
+
+
+.walk-start {
+  position: absolute;
+
+  left: 0;
+
+  bottom: 0;
+
+  padding:
+    4px
+    8px;
+
+  border-radius: 11px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  color: #0876a5;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  box-shadow:
+    0 2px 6px
+    rgba(0,0,0,.17);
+}
+
+
+
+/* ===============================================
+   仮想ルート
+=============================================== */
+
+.walk-route {
+  position: absolute;
+
+  z-index: 11;
+
+  left: 92px;
+
+  right: 67px;
+
+  bottom: 34px;
+
+  height: 75px;
+}
+
+
+.walk-dot {
+  position: absolute;
+
+  display: block;
+
+  width: 11px;
+  height: 11px;
+
+  border:
+    2px solid
+    #ffffff;
+
+  border-radius: 50%;
+
+  background:
+    #ffd52d;
+
+  box-shadow:
+    0 2px 5px
+    rgba(0,0,0,.25);
+}
+
+
+.walk-dot-1 {
+  left: 0%;
+  top: 58px;
+}
+
+
+.walk-dot-2 {
+  left: 16%;
+  top: 48px;
+}
+
+
+.walk-dot-3 {
+  left: 32%;
+  top: 41px;
+}
+
+
+.walk-dot-4 {
+  left: 48%;
+  top: 35px;
+}
+
+
+.walk-dot-5 {
+  left: 64%;
+  top: 26px;
+}
+
+
+.walk-dot-6 {
+  left: 80%;
+  top: 17px;
+}
+
+
+.walk-dot-7 {
+  left: 96%;
+  top: 8px;
+}
+
+
+
+/* ===============================================
+   ゴール
+=============================================== */
+
+.walk-goal {
+  position: absolute;
+
+  z-index: 13;
+
+  right: 13px;
+
+  bottom: 7px;
+
+  width: 55px;
+
+  text-align: center;
+}
+
+
+.walk-goal-star {
+  display: block;
+
+  color: #ffd52f;
+
+  font-size: 49px;
+
+  line-height: .85;
+
+  text-shadow:
+    0 3px 3px
+    rgba(90,60,0,.28);
+}
+
+
+.walk-goal-label {
+  display: inline-block;
+
+  margin-top: 7px;
+
+  padding:
+    3px
+    7px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  color: #15698e;
+
+  font-size: 10px;
+
+  font-weight: 900;
+}
