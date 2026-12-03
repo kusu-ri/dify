@@ -3168,3 +3168,313 @@ body {
 
   font-weight: 800;
 }
+/* ==================================================
+   コースカード完全復旧
+================================================== */
+
+
+/* --------------------------------
+   コースカード全体
+-------------------------------- */
+
+.course-card {
+  display: block !important;
+
+  width: 100% !important;
+
+  overflow: hidden !important;
+
+  border-radius: 20px !important;
+
+  background: white !important;
+}
+
+
+/* --------------------------------
+   上部ヘッダー
+-------------------------------- */
+
+.course-header {
+  width: 100% !important;
+
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  align-items: center !important;
+
+  justify-content: space-between !important;
+
+  gap: 8px !important;
+
+  padding:
+    13px
+    14px !important;
+
+  background:
+    linear-gradient(
+      105deg,
+      #19afd8,
+      #3ac2e3
+    ) !important;
+}
+
+
+/* --------------------------------
+   タイトル
+-------------------------------- */
+
+.course-title {
+  flex: 1 1 auto !important;
+
+  min-width: 0 !important;
+}
+
+
+.course-title h2 {
+  margin:
+    0 0 4px !important;
+
+  white-space: nowrap !important;
+
+  word-break: keep-all !important;
+
+  color: white !important;
+
+  font-size: 18px !important;
+
+  font-weight: 900 !important;
+
+  line-height: 1.25 !important;
+}
+
+
+.course-title > span {
+  display: block !important;
+
+  color: white !important;
+
+  font-size: 12px !important;
+
+  font-weight: 800 !important;
+}
+
+
+/* ==================================================
+   進行状況バッジ
+================================================== */
+
+.course-progress-badge {
+  flex: 0 0 auto !important;
+
+  min-width: 76px !important;
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  justify-content: center !important;
+
+  gap: 7px !important;
+
+  padding:
+    7px
+    9px !important;
+
+  border:
+    1px solid
+    rgba(255,255,255,.75) !important;
+
+  border-radius: 14px !important;
+
+  background:
+    rgba(255,255,255,.96) !important;
+
+  box-shadow:
+    0 3px 8px
+    rgba(0,80,120,.13) !important;
+
+  white-space: nowrap !important;
+}
+
+
+/* 2周目 */
+
+.course-progress-badge .lap {
+  color: #087ca7 !important;
+
+  font-size: 11px !important;
+
+  font-weight: 900 !important;
+}
+
+
+/* 縦の仕切り */
+
+.course-progress-badge .divider {
+  width: 1px !important;
+
+  height: 18px !important;
+
+  background:
+    #cde8f1 !important;
+}
+
+
+/* 1 / 4 */
+
+.course-count {
+  display: flex !important;
+
+  align-items: baseline !important;
+
+  gap: 2px !important;
+
+  color: #07557d !important;
+}
+
+
+.course-count strong {
+  font-size: 15px !important;
+
+  font-weight: 900 !important;
+
+  line-height: 1 !important;
+}
+
+
+.course-count span {
+  color: #8aabb8 !important;
+
+  font-size: 10px !important;
+
+  font-weight: 800 !important;
+}
+
+
+/* ==================================================
+   写真を必ず横幅いっぱいに戻す
+================================================== */
+
+.course-photo {
+  position: relative !important;
+
+  display: block !important;
+
+  width: 100% !important;
+
+  height: 250px !important;
+
+  max-width: none !important;
+
+  margin: 0 !important;
+
+  overflow: hidden !important;
+
+  background-image:
+    url("course.jpg") !important;
+
+  background-size:
+    cover !important;
+
+  background-position:
+    center center !important;
+
+  background-repeat:
+    no-repeat !important;
+}
+
+
+/* ==================================================
+   ウサギ
+================================================== */
+
+.start-area {
+  position: absolute !important;
+
+  left: 13px !important;
+
+  bottom: 8px !important;
+
+  width: 100px !important;
+
+  height: 130px !important;
+
+  z-index: 7 !important;
+}
+
+
+.rabbit {
+  position: absolute !important;
+
+  left: 18px !important;
+
+  bottom: 8px !important;
+
+  width: 79px !important;
+
+  height: 115px !important;
+
+  max-width: 79px !important;
+
+  max-height: 115px !important;
+
+  object-fit: contain !important;
+}
+
+
+/* ==================================================
+   ルート
+================================================== */
+
+.walking-route {
+  position: absolute !important;
+
+  display: block !important;
+
+  left: 92px !important;
+
+  right: 67px !important;
+
+  bottom: 34px !important;
+
+  width: auto !important;
+
+  height: 75px !important;
+
+  z-index: 8 !important;
+}
+
+
+/* ==================================================
+   GOAL
+================================================== */
+
+.goal-area {
+  position: absolute !important;
+
+  right: 13px !important;
+
+  bottom: 7px !important;
+
+  z-index: 9 !important;
+}
+
+
+/* ==================================================
+   残り歩数
+================================================== */
+
+.remaining {
+  position: absolute !important;
+
+  right: 16px !important;
+
+  top: 15px !important;
+
+  z-index: 10 !important;
+
+  width: auto !important;
+
+  max-width: none !important;
+}
