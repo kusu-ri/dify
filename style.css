@@ -1063,6 +1063,273 @@ button {
 }
 
 
+/* ========================================
+   仮想コース 修正版
+======================================== */
+
+/* コース全体 */
+.course-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 15px rgba(26, 117, 160, 0.14);
+}
+
+
+/* コース写真 */
+.course-photo {
+  position: relative;
+
+  width: 100%;
+  height: 250px;
+
+  overflow: hidden;
+
+  background-image: url("./course.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  cursor: pointer;
+}
+
+
+/* 写真は暗くしすぎない */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 40, 70, 0.00) 0%,
+      rgba(0, 40, 70, 0.02) 50%,
+      rgba(0, 40, 70, 0.12) 100%
+    );
+
+  pointer-events: none;
+}
+
+
+/* START＋キャラクター */
+.start-area {
+  position: absolute;
+
+  left: 12px;
+  bottom: 8px;
+
+  z-index: 6;
+
+  width: 95px;
+  height: 130px;
+
+  pointer-events: none;
+}
+
+
+/* ウサギ */
+.rabbit {
+  position: absolute;
+
+  left: 5px;
+  bottom: 12px;
+
+  width: 76px !important;
+  height: 112px !important;
+
+  max-width: 76px !important;
+  max-height: 112px !important;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 4px rgba(0, 0, 0, 0.28)
+    );
+}
+
+
+/* START */
+.start-badge {
+  position: absolute;
+
+  left: 1px;
+  bottom: 0;
+
+  z-index: 7;
+
+  padding: 4px 8px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  color: #116d9d;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+
+/* 点線ルート */
+.route {
+  position: absolute;
+
+  z-index: 5;
+
+  left: 85px;
+  right: 48px;
+  bottom: 40px;
+
+  height: 40px;
+}
+
+
+/* 黄色い丸 */
+.route-dot {
+  position: absolute;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #ffd52c;
+
+  border: 2px solid #ffffff;
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+.dot1 {
+  left: 0%;
+  top: 19px;
+}
+
+.dot2 {
+  left: 16%;
+  top: 15px;
+}
+
+.dot3 {
+  left: 32%;
+  top: 12px;
+}
+
+.dot4 {
+  left: 48%;
+  top: 15px;
+}
+
+.dot5 {
+  left: 64%;
+  top: 10px;
+}
+
+.dot6 {
+  left: 80%;
+  top: 5px;
+}
+
+.dot7 {
+  left: 96%;
+  top: 0;
+}
+
+
+/* ゴール */
+.goal-area {
+  position: absolute;
+
+  right: 8px;
+  bottom: 7px;
+
+  z-index: 7;
+
+  width: 55px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+.goal-star {
+  display: block;
+
+  color: #ffd426;
+
+  font-size: 50px;
+  line-height: 0.85;
+
+  text-shadow:
+    0 3px 3px rgba(90, 60, 0, 0.28);
+}
+
+.goal-label {
+  display: inline-block;
+
+  margin-top: 6px;
+
+  padding: 3px 7px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  color: #15698e;
+
+  font-size: 10px;
+  font-weight: 900;
+}
+
+
+/* 残り歩数 */
+.remaining-bubble {
+  position: absolute;
+
+  z-index: 8;
+
+  right: 14px;
+  top: 15px;
+
+  padding: 8px 12px;
+
+  border: 2px solid #ffad20;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.16);
+
+  color: #ff811d;
+}
+
+.remaining-bubble small {
+  display: block;
+
+  margin-bottom: 1px;
+
+  color: #65798b;
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.remaining-bubble strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 900;
+}
+
 /* ==========================
    モーダル
 ========================== */
