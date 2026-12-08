@@ -628,6 +628,232 @@
     animation: none;
   }
 
+}/* ==========================================
+   くじ引き画面 華やか装飾 V2
+========================================== */
+
+/* 背景を少し鮮やかに */
+
+.app {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.75),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #e9fcff 0%,
+      #a8effb 45%,
+      #b7f3fc 100%
+    ) !important;
+}
+
+
+/* プレゼント箱の後ろに放射状の光 */
+
+.hero {
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 0;
+
+  width: 120%;
+  aspect-ratio: 1;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.48) 0deg 12deg,
+      transparent 12deg 28deg
+    );
+
+  border-radius: 50%;
+
+  mask-image:
+    radial-gradient(
+      circle,
+      white 0%,
+      white 35%,
+      transparent 75%
+    );
+
+  animation:
+    raysRotate 35s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes raysRotate {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+
+/* プレゼント画像を光より前に */
+
+.hero img {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* 大きな星を左右に追加 */
+
+.hero::after {
+  content: "★";
+
+  position: absolute;
+
+  z-index: 3;
+
+  left: 1%;
+  top: 18%;
+
+  color: #ffe36a;
+
+  font-size: 55px;
+
+  text-shadow:
+    0 0 10px #fff6a5,
+    0 0 22px rgba(255, 209, 43, 0.7);
+
+  animation:
+    bigStarTwinkle 2.5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes bigStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+
+/* キラキラを画面全体に追加 */
+
+.app::before {
+  content: "✦     ✧      ✦       ✧     ✦";
+
+  position: absolute;
+
+  z-index: 1;
+
+  top: 21%;
+  left: 0;
+
+  width: 100%;
+
+  color: #ffffff;
+
+  font-size: 30px;
+
+  letter-spacing: 12px;
+
+  text-align: center;
+
+  text-shadow:
+    0 0 12px rgba(255,255,255,0.9);
+
+  animation:
+    sparkleFloat 3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* 下側のキラキラ */
+
+.app::after {
+  content: "✧    ★      ✦      ★    ✧";
+
+  position: absolute;
+
+  z-index: 1;
+
+  bottom: 22%;
+  left: 0;
+
+  width: 100%;
+
+  color: #ffe27a;
+
+  font-size: 25px;
+
+  letter-spacing: 10px;
+
+  text-align: center;
+
+  text-shadow:
+    0 0 10px rgba(255,210,60,0.5);
+
+  animation:
+    sparkleFloat 3.5s ease-in-out infinite reverse;
+
+  pointer-events: none;
+}
+
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+
+/* ボタンの光も少し強める */
+
+.draw {
+  box-shadow:
+    0 0 0 6px #64b4f5,
+    0 10px 22px rgba(20, 120, 220, 0.28),
+    0 0 28px rgba(90, 190, 255, 0.55) !important;
+}
+
+
+/* アニメーションを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .app::before,
+  .app::after {
+    animation: none !important;
+  }
 }
   </style>
 </head>
