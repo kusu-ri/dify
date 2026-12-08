@@ -950,14 +950,9 @@
 
 <script>
 
-  function showDialog() {
-    const dialog =
-      document.getElementById("lottery-dialog");
-
-    dialog.classList.add("show");
-    dialog.setAttribute("aria-hidden", "false");
-  }
-
+ function showDialog() {
+  window.location.href = "lottery-result.html";
+}
   function closeDialog() {
     const dialog =
       document.getElementById("lottery-dialog");
