@@ -486,7 +486,149 @@
         animation: none;
       }
     }
+/* ==========================================
+   くじ引き画面 装飾追加
+========================================== */
 
+/* 背景に淡い光を追加 */
+
+.lottery-app,
+.app {
+  background:
+    radial-gradient(
+      circle at 15% 28%,
+      rgba(255,255,255,0.45),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 85% 65%,
+      rgba(255,255,255,0.35),
+      transparent 25%
+    ),
+    linear-gradient(
+      180deg,
+      #e9fcff 0%,
+      #bff3fa 40%,
+      #b9f0fa 100%
+    );
+}
+
+
+/* プレゼント箱の周囲にキラキラ */
+
+.gift-area::before,
+.hero::before {
+  content: "✦   ✧       ★";
+
+  position: absolute;
+
+  top: 12%;
+  left: 4%;
+
+  color: #ffffff;
+
+  font-size: 26px;
+
+  letter-spacing: 14px;
+
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.8);
+
+  animation:
+    twinkle 2.5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* プレゼント箱の反対側 */
+
+.gift-area::after,
+.hero::after {
+  content: "★       ✧   ✦";
+
+  position: absolute;
+
+  right: 3%;
+  bottom: 12%;
+
+  color: #ffe16b;
+
+  font-size: 24px;
+
+  letter-spacing: 10px;
+
+  text-shadow:
+    0 2px 3px rgba(255,170,30,0.2);
+
+  animation:
+    twinkle 3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* プレゼント箱の画像を前面に */
+
+.gift-image,
+.hero img {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* キラキラのアニメーション */
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+}
+
+
+/* くじを引くボタンに光のアクセント */
+
+.draw-button,
+.draw {
+  position: relative;
+
+  box-shadow:
+    0 0 0 6px #64b4f5,
+    0 8px 18px rgba(35,130,210,0.22),
+    0 0 22px rgba(110,200,255,0.35);
+}
+
+
+/* ボタンを押したとき */
+
+.draw-button:active,
+.draw:active {
+  transform: scale(0.97);
+}
+
+
+/* 動きを減らす設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gift-area::before,
+  .gift-area::after,
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+
+}
   </style>
 </head>
 
