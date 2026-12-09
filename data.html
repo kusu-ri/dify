@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf8ff">
+<title>歩数データ | ちょたまウォーク</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f7fd;color:#153d60;font-family:'M PLUS Rounded 1c',sans-serif}button,a{font:inherit}button{cursor:pointer}.app{max-width:430px;min-height:100vh;margin:auto;padding:16px 13px 35px;background:linear-gradient(180deg,#f0fbff,#e3f7ff 60%,#dff3ff)}.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.back{flex-shrink:0;text-decoration:none;background:#fff;color:#146895;border:2px solid #b7e5f3;border-radius:22px;padding:9px 12px;font-size:14px;font-weight:900;box-shadow:0 3px 9px #187da21a}.top h1{flex:1;margin:0 47px 0 0;text-align:center;color:#087fba;font-size:24px;font-weight:900}.card{background:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 5px 16px #137ca21a;margin-bottom:13px}.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.month-nav button{width:42px;height:42px;border:0;border-radius:50%;background:#eaf7fd;color:#1685b6;font-size:25px;font-weight:900}.month-nav button:disabled{opacity:.22;cursor:default}.month-label{font-size:20px;font-weight:900;color:#164e78}.sub{font-size:12px;color:#628399;font-weight:700}.total{display:flex;align-items:baseline;gap:7px;margin:10px 0 2px}.total strong{font-size:40px;letter-spacing:-1px;color:#0b5a96;font-weight:900}.total span{font-size:16px;font-weight:900}.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chart-head h2{font-size:17px;margin:0;font-weight:900}.chart-wrap{position:relative;width:100%;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}.chart-tip{border-radius:14px;background:#eaf8ff;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:900}.chart-tip span{font-size:13px;color:#3e7898}.chart-tip strong{font-size:19px;color:#0963a2}.days-title{margin:0 0 10px;font-size:17px;font-weight:900}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.day{min-width:0;border:1px solid #e0edf4;background:#f7fbfe;border-radius:11px;padding:8px 2px;text-align:center;color:#215a7b;min-height:56px}.day .n{display:block;font-size:12px;font-weight:800}.day .v{display:block;font-size:10px;font-weight:900;margin-top:5px}.day.selected{background:#daf3ff;border:2px solid #18a4d9;padding:7px 1px}.day:disabled{opacity:.35;cursor:default}.empty{color:#7795a5;font-size:13px;line-height:1.7}.note{margin:13px 4px;color:#5b8298;font-size:12px;font-weight:700;line-height:1.6}button:focus-visible,a:focus-visible{outline:3px solid #155cba;outline-offset:3px}@media(max-width:350px){.app{padding-left:8px;padding-right:8px}.card{padding:14px 10px}.day{padding:7px 0}.day .v{font-size:9px}}
+
+/* Calendar: weekdays and weekend / holiday colors */
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 8px;text-align:center;font-size:13px;font-weight:900;color:#426b85}
+.weekdays span:first-child,.day.sunday .n,.day.holiday .n{color:#e45b6a}
+.weekdays span:last-child,.day.saturday .n{color:#398fd0}
+.day{border:0;background:transparent;min-height:65px;padding:8px 1px;border-radius:12px}
+.day .n{font-size:15px}.day .v{font-size:10px;color:#537b92}
+.day.sunday,.day.holiday{background:#fff3f3}.day.saturday{background:#eff7ff}
+.day.selected{background:#d9f3ff;outline:2px solid #18a4d9;border:0;padding:8px 1px}
+.day.sunday.selected,.day.holiday.selected{background:#ffe9ee}
+.day.blank{visibility:hidden;pointer-events:none}
+.day:disabled{opacity:.38}
+@media(max-width:350px){.weekdays{gap:3px}.days{gap:3px}.day .n{font-size:13px}.day .v{font-size:9px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><a href="index.html" class="back">‹ 戻る</a><h1>歩数データ</h1></header>
+<section class="card"><div class="month-nav"><button id="prev" type="button" aria-label="前月">‹</button><div class="month-label" id="month"></div><button id="next" type="button" aria-label="翌月">›</button></div><div class="sub" style="margin-top:12px">この月の合計歩数</div><div class="total"><strong id="total">0</strong><span>歩</span></div></section>
+<section class="card"><div class="chart-head"><h2>日別歩数の推移</h2><span class="sub">歩</span></div><div class="chart-wrap" id="chart" aria-label="日別歩数の折れ線グラフ"></div><div class="chart-tip" aria-live="polite"><span id="selected-date">日付を選択</span><strong id="selected-value">-</strong></div></section>
+<section class="card"><h2 class="days-title">日付ごとの歩数</h2><div class="weekdays" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div class="days" id="days"></div></section>
+<p class="note">表示できるのは今月と前月の歩数記録です。</p>
+</main>
+<script>
+(() => {
+  // UI確認用のサンプル歩数。実際の歩数連携は未実装。
+  // 将来はこの関数を実データ取得処理に置き換えられます。
+  const getToday = () => {
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const val = t => Number(parts.find(p=>p.type===t).value);
+    return {year:val('year'),month:val('month'),day:val('day')};
+  };
+  const today=getToday();
+  const current=new Date(Date.UTC(today.year,today.month-1,1));
+  const previous=new Date(Date.UTC(today.year,today.month-2,1));
+  const monthKey=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;
+  const currentKey=monthKey(current), previousKey=monthKey(previous);
+  const daysInMonth=d=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  const sample=(key,day)=>{const seed=Number(key.replace('-',''))*31+day*97;return 1800+((seed*127+day*day*193)%7500)};
+  const data={};
+  [previous,current].forEach(d=>{
+    const key=monthKey(d), max=daysInMonth(d), limit=key===currentKey?today.day:max;
+    data[key]=Array.from({length:max},(_,i)=>i<limit?sample(key,i+1):null);
+  });
+  // 例として当日のホーム画面と同じ2,050歩を表示（当月のみ）。
+  data[currentKey][today.day-1]=2050;
+  let shown=currentKey, selected=today.day;
+  const fmt=n=>n.toLocaleString('ja-JP');
+  const monthText=key=>{const [y,m]=key.split('-');return `${y}年${Number(m)}月`};
+  const chart=document.getElementById('chart');
+  const selectDay=day=>{selected=day;const v=data[shown][day-1];document.getElementById('selected-date').textContent=`${Number(shown.slice(5))}月${day}日`;document.getElementById('selected-value').textContent=v===null?'記録なし':`${fmt(v)} 歩`;renderDays();drawChart()};
+  function drawChart(){
+    const values=data[shown], W=350,H=210,left=40,right=10,top=15,bottom=33;
+    const max=Math.max(10000,Math.ceil(Math.max(...values.filter(v=>v!==null),0)/2000)*2000);
+    const x=i=>left+(W-left-right)*i/(values.length-1||1),y=v=>top+(H-top-bottom)*(1-v/max);
+    let html=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${monthText(shown)}の歩数折れ線グラフ">`;
+    for(let i=0;i<=4;i++){const val=max*i/4, yy=y(val);html+=`<line x1="${left}" y1="${yy}" x2="${W-right}" y2="${yy}" stroke="#e1edf4"/><text x="${left-6}" y="${yy+4}" font-size="10" text-anchor="end" fill="#65849a">${Math.round(val/1000)}k</text>`}
+    const ticks=[1,8,15,22,values.length].filter((v,i,a)=>a.indexOf(v)===i);
+    ticks.forEach(day=>{html+=`<text x="${x(day-1)}" y="${H-9}" font-size="10" text-anchor="middle" fill="#65849a">${day}日</text>`});
+    const valid=values.map((v,i)=>v===null?null:[x(i),y(v)]).filter(Boolean);
+    if(valid.length){const path=valid.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');html+=`<path d="${path}" fill="none" stroke="#169fdb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`}
+    valid.forEach((p,i)=>{const day=i+1;html+=`<circle cx="${p[0]}" cy="${p[1]}" r="${day===selected?5.5:3}" fill="${day===selected?'#ff9c38':'#fff'}" stroke="#169fdb" stroke-width="2"/>`});
+    html+='</svg>';chart.innerHTML=html;
+  }
+  // Official Japanese national holidays and substitute holidays for 2026/2027.
+  const holidays = new Set([
+    '2026-01-01','2026-01-12','2026-02-11','2026-02-23','2026-03-20',
+    '2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06',
+    '2026-07-20','2026-08-11','2026-09-21','2026-09-22','2026-09-23',
+    '2026-10-12','2026-11-03','2026-11-23',
+    '2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21',
+    '2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05',
+    '2027-07-19','2027-08-11','2027-09-20','2027-09-23',
+    '2027-10-11','2027-11-03','2027-11-23'
+  ]);
+  function renderDays(){
+    const box=document.getElementById('days');box.innerHTML='';
+    const [year,month]=shown.split('-').map(Number);
+    const firstWeekday=new Date(Date.UTC(year,month-1,1)).getUTCDay();
+    for(let i=0;i<firstWeekday;i++){
+      const blank=document.createElement('span');blank.className='day blank';box.appendChild(blank);
+    }
+    data[shown].forEach((v,i)=>{
+      const day=i+1;
+      const weekday=new Date(Date.UTC(year,month-1,day)).getUTCDay();
+      const dateKey=`${shown}-${String(day).padStart(2,'0')}`;
+      const holiday=holidays.has(dateKey);
+      const b=document.createElement('button');b.type='button';
+      b.className='day'+(weekday===0?' sunday':'')+(weekday===6?' saturday':'')+(holiday?' holiday':'')+(selected===day?' selected':'');
+      b.disabled=v===null;
+      b.setAttribute('aria-label',`${month}月${day}日（${'日月火水木金土'[weekday]}）${holiday?' 祝日':''} ${v===null?'記録なし':fmt(v)+'歩'}`);
+      b.innerHTML=`<span class="n">${day}</span><span class="v">${v===null?'－':fmt(v)}</span>`;
+      b.addEventListener('click',()=>selectDay(day));box.appendChild(b);
+    });
+  }
+
+  function render(){const values=data[shown];document.getElementById('month').textContent=monthText(shown);document.getElementById('total').textContent=fmt(values.reduce((a,b)=>a+(b||0),0));document.getElementById('prev').disabled=shown===previousKey;document.getElementById('next').disabled=shown===currentKey;const last=values.findLastIndex(v=>v!==null)+1;selected=Math.min(selected,last||1);selectDay(selected)}
+  document.getElementById('prev').addEventListener('click',()=>{shown=previousKey;selected=1;render()});
+  document.getElementById('next').addEventListener('click',()=>{shown=currentKey;selected=today.day;render()});
+  render();
+})();
+</script></body></html>
