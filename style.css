@@ -3999,3 +3999,65 @@ body {
   font-weight: 700;
   color: #75613d;
 }
+/* ============================================
+   仮想コースを完成画像1枚に変更
+   既存ホーム画面のその他の部分は維持
+============================================ */
+
+
+/* 新しい背景画像を表示 */
+
+.walk-course-photo,
+.course-photo {
+  background-image: url("course-complete.png") !important;
+
+  background-size: 100% 100% !important;
+
+  background-position: center center !important;
+
+  background-repeat: no-repeat !important;
+}
+
+
+/* 以前のウサギを非表示 */
+
+.walk-character-area,
+.start-area,
+.walk-rabbit,
+.rabbit {
+  display: none !important;
+}
+
+
+/* 以前の黄色いルートを非表示 */
+
+.walk-route,
+.walking-route,
+.route,
+.route-dot,
+.walk-dot {
+  display: none !important;
+}
+
+
+/* 以前のGOALを非表示 */
+
+.walk-goal,
+.goal-area {
+  display: none !important;
+}
+
+
+/* 写真に重ねていた暗いフィルターを削除 */
+
+.photo-overlay {
+  display: none !important;
+}
+
+
+/* 残り歩数の吹き出しは維持 */
+
+.walk-remaining,
+.remaining {
+  display: block !important;
+}
