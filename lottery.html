@@ -854,6 +854,64 @@
   .app::after {
     animation: none !important;
   }
+}/* =====================================
+   保有たまぽ表示
+===================================== */
+
+.lottery-balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  margin-top: 22px;
+  padding: 11px 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border: 2px solid #b7e5f3;
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 12px rgba(35, 130, 175, 0.12);
+
+  color: #174b75;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.lottery-coin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #ffc72c;
+  border: 3px solid #ffe17a;
+
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.lottery-balance strong {
+  color: #0b4c8c;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.lottery-balance-label {
+  margin-right: auto;
+}
+
+.lottery-cost,
+.cost {
+  margin-top: 12px !important;
 }
   </style>
 </head>
@@ -905,9 +963,18 @@
       くじを引く
     </button>
 
-    <div class="lottery-cost">
-      1回：<strong>5,000</strong>たまぽ
-    </div>
+   <!-- 保有たまぽ -->
+<div class="lottery-balance">
+  <span class="lottery-coin">P</span>
+  <span class="lottery-balance-label">保有たまぽ</span>
+  <strong>6,000</strong>
+  <span>たまぽ</span>
+</div>
+
+<!-- くじ引きに必要なたまぽ -->
+<div class="lottery-cost">
+  1回：<strong>5,000</strong>たまぽ
+</div>
 
   </section>
 
