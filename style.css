@@ -4061,3 +4061,215 @@ body {
 .remaining {
   display: block !important;
 }
+/* ============================================
+   ちょたまウォーク
+   仮想コース進捗表示
+============================================ */
+
+
+/* ============================================
+   今日の歩数カード
+============================================ */
+
+/* 目標歩数・進捗バーを非表示 */
+
+.steps-card .progress-area,
+.steps-card .progress-row {
+  display: none !important;
+}
+
+
+/* 歩数カードの高さを調整 */
+
+.steps-card {
+  padding-bottom: 13px !important;
+}
+
+
+/* 今日の歩数は大きく維持 */
+
+.steps-main {
+  min-height: 65px;
+}
+
+
+/* ============================================
+   仮想コースの目標歩数
+============================================ */
+
+.walk-course-target {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 5px;
+  margin-bottom: 9px;
+
+  white-space: nowrap;
+}
+
+
+/* レベル1 */
+
+.walk-course-target .walk-level {
+  display: inline-flex;
+
+  align-items: center;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  color: #ffffff;
+}
+
+
+/* 目標10,000歩 */
+
+.walk-target-steps {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 4px 9px;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.24);
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+
+/* ============================================
+   仮想コース進捗バー
+============================================ */
+
+.walk-progress-area {
+  width: 100%;
+
+  margin-top: 4px;
+  margin-bottom: 3px;
+}
+
+
+/* バー全体 */
+
+.walk-progress-track {
+  width: 100%;
+  height: 12px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.55);
+
+  box-shadow:
+    inset 0 1px 3px rgba(0,70,110,0.15);
+}
+
+
+/* 7,050 / 10,000歩 = 70.5% */
+
+.walk-progress-value {
+  width: 70.5%;
+  height: 100%;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffe46b,
+      #ffc52d
+    );
+
+  box-shadow:
+    0 0 6px rgba(255,220,70,0.4);
+}
+
+
+/* ============================================
+   コースヘッダーの調整
+============================================ */
+
+.walk-course-header {
+  align-items: center;
+
+  min-height: 100px;
+
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+
+/* コース情報 */
+
+.walk-course-info {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* コース名 */
+
+.walk-course-info h2 {
+  margin-bottom: 5px;
+}
+
+
+/* 2周目・1/4は維持 */
+
+.walk-progress-status {
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   仮想コース画像を拡大
+============================================ */
+
+.walk-course-photo {
+  height: 320px !important;
+
+  background-size: 100% 100% !important;
+
+  background-position: center center !important;
+}
+
+
+/* ============================================
+   小さいスマートフォン
+============================================ */
+
+@media (max-width: 360px) {
+
+  .walk-course-header {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 6px;
+  }
+
+  .walk-course-info h2 {
+    font-size: 15px;
+  }
+
+  .walk-target-steps {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+
+  .walk-course-target {
+    gap: 6px;
+  }
+
+  .walk-course-photo {
+    height: 290px !important;
+  }
+
+}
