@@ -350,9 +350,7 @@
         詳しく見る ＞
       </button>
 
-      <p class="bank-ad-demo">
-        ※デモ用の架空のキャンペーンです
-      </p>
+    
 
     </div>
 
