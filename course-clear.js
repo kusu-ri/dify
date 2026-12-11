@@ -110,7 +110,7 @@
       width: 84%;
       height: 135px;
       border-radius: 48% 48% 18px 18px;
-      background-image: url('course-complete.png');
+   background-image: url('course-clear-bg.png');
       background-size: cover;
       background-position: center;
       box-shadow: 0 5px 12px rgba(0,0,0,0.12);
@@ -297,7 +297,11 @@
 
         <div class="cc-scene">
           <div class="cc-landscape"></div>
-          <img class="cc-rabbit" src="rabbit.png" alt="ジャンプするウサギ">
+        <img
+  class="cc-rabbit"
+  src="course-clear-rabbit.png"
+  alt="ジャンプするウサギ"
+>
           <span class="cc-star">★</span>
         </div>
 
