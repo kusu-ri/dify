@@ -110,7 +110,7 @@
       width: 84%;
       height: 135px;
       border-radius: 48% 48% 18px 18px;
-      background-image: url('course-bg.png');
+      background-image: url('course-complete.png');
       background-size: cover;
       background-position: center;
       box-shadow: 0 5px 12px rgba(0,0,0,0.12);
