@@ -1,0 +1,788 @@
+/* ==========================================
+   ちょたまウォーク
+   コース達成モーダル
+   ========================================== */
+
+(function () {
+  "use strict";
+
+  const MODAL_ID = "course-clear-overlay";
+  const STYLE_ID = "course-clear-style";
+
+  let pressTimer = null;
+  let previousFocus = null;
+  let previousOverflow = "";
+  let isOpen = false;
+
+  /* ==========================================
+     CSS
+     ========================================== */
+
+  const css = `
+
+  #course-clear-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(10, 30, 50, 0.68);
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    box-sizing: border-box;
+  }
+
+  #course-clear-overlay.cc-open {
+    display: flex;
+  }
+
+  #course-clear-overlay *,
+  #course-clear-overlay *::before,
+  #course-clear-overlay *::after {
+    box-sizing: border-box;
+  }
+
+  /* モーダル本体 */
+
+  .cc-box {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 25px 16px 18px;
+    border-radius: 24px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    animation: ccAppear 0.45s ease-out;
+  }
+
+  @keyframes ccAppear {
+    0% {
+      opacity: 0;
+      transform: scale(0.8) translateY(25px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* 閉じるボタン */
+
+  .cc-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #344054;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  /* タイトル */
+
+  .cc-title {
+    position: relative;
+    z-index: 2;
+    margin: 5px 30px 5px;
+    color: #ff4e87;
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.3;
+    animation: ccTitle 1.6s ease-in-out infinite;
+  }
+
+  @keyframes ccTitle {
+    0%, 100% {
+      transform: rotate(-3deg) scale(1);
+    }
+
+    50% {
+      transform: rotate(2deg) scale(1.07);
+    }
+  }
+
+  .cc-subtitle {
+    position: relative;
+    z-index: 2;
+    margin: 5px 0 12px;
+    color: #28445e;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* ==========================================
+     背景とウサギ
+     ========================================== */
+
+  .cc-scene {
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+    height: 190px;
+    margin: 0 auto;
+  }
+
+  /* 海岸の背景 */
+
+  .cc-landscape {
+    position: absolute;
+    left: 5%;
+    bottom: 0;
+    width: 90%;
+    height: 145px;
+    border-radius: 48% 48% 18px 18px;
+    background-image: url('course-clear-bg.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+  }
+
+  /* ウサギ */
+
+  .cc-rabbit {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 2px;
+    width: 125px;
+    height: 155px;
+    object-fit: contain;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.15));
+
+    animation: ccRabbitJump 1.25s ease-in-out infinite;
+  }
+
+  /* ウサギの連続ジャンプ */
+
+  @keyframes ccRabbitJump {
+
+    0% {
+      transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1.05,0.94);
+    }
+
+    15% {
+      transform:
+        translateX(-50%)
+        translateY(-15px)
+        scale(0.96,1.05);
+    }
+
+    45% {
+      transform:
+        translateX(-50%)
+        translateY(-43px)
+        scale(1.02,1.02);
+    }
+
+    65% {
+      transform:
+        translateX(-50%)
+        translateY(-25px)
+        scale(1,1);
+    }
+
+    85% {
+      transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1.08,0.9);
+    }
+
+    100% {
+      transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1.05,0.94);
+    }
+  }
+
+  /* 星 */
+
+  .cc-star {
+    position: absolute;
+    z-index: 6;
+    right: 2px;
+    top: 30px;
+    font-size: 45px;
+    color: #ffca28;
+    text-shadow:
+      0 2px 2px #df9800,
+      0 0 10px rgba(255,210,0,0.4);
+
+    animation: ccStar 1.5s ease-in-out infinite;
+  }
+
+  @keyframes ccStar {
+    0%, 100% {
+      transform: rotate(-12deg) scale(1);
+    }
+
+    50% {
+      transform: rotate(12deg) scale(1.2);
+    }
+  }
+
+  /* ==========================================
+     達成メッセージ
+     ========================================== */
+
+  .cc-message {
+    position: relative;
+    z-index: 2;
+    margin: 14px 0;
+    color: #203e59;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 900;
+  }
+
+  /* ==========================================
+     達成ボーナス
+     ========================================== */
+
+  .cc-reward {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 13px 10px;
+    border-radius: 15px;
+    background: linear-gradient(
+      135deg,
+      #fff8df,
+      #ffefc9
+    );
+  }
+
+  .cc-coin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: linear-gradient(
+      135deg,
+      #ffdf45,
+      #ff9e00
+    );
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 0 3px 6px rgba(220,150,0,0.3);
+  }
+
+  .cc-reward-text {
+    text-align: left;
+  }
+
+  .cc-reward-label {
+    color: #28445e;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .cc-reward-value {
+    color: #ff4e87;
+    font-size: 23px;
+    font-weight: 900;
+    animation: ccReward 1.8s ease-in-out infinite;
+  }
+
+  @keyframes ccReward {
+    0%, 100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  /* ==========================================
+     次のコースへ
+     ========================================== */
+
+  .cc-next {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(
+      135deg,
+      #22b9fa,
+      #0787f6
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,136,255,0.2);
+  }
+
+  .cc-next:active {
+    transform: scale(0.98);
+  }
+
+  /* ==========================================
+     紙吹雪
+     ========================================== */
+
+  .cc-confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: 24px;
+  }
+
+  .cc-piece {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 12px;
+    opacity: 0;
+    animation: ccFall linear infinite;
+  }
+
+  @keyframes ccFall {
+
+    0% {
+      transform:
+        translateY(-20px)
+        translateX(0)
+        rotate(0deg);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    50% {
+      transform:
+        translateY(260px)
+        translateX(18px)
+        rotate(360deg);
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      transform:
+        translateY(650px)
+        translateX(-15px)
+        rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* 小さい画面への対応 */
+
+  @media (max-width: 360px) {
+
+    .cc-box {
+      padding: 20px 12px 15px;
+    }
+
+    .cc-title {
+      font-size: 24px;
+    }
+
+    .cc-scene {
+      height: 165px;
+    }
+
+    .cc-landscape {
+      height: 125px;
+    }
+
+    .cc-rabbit {
+      width: 110px;
+      height: 140px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cc-box,
+    .cc-title,
+    .cc-rabbit,
+    .cc-star,
+    .cc-reward-value,
+    .cc-piece {
+      animation: none !important;
+    }
+
+    .cc-rabbit {
+      transform: translateX(-50%);
+    }
+
+    .cc-piece {
+      display: none;
+    }
+  }
+
+  `;
+
+  /* ==========================================
+     モーダル生成
+     ========================================== */
+
+  function createModal() {
+
+    if (document.getElementById(MODAL_ID)) {
+      return;
+    }
+
+    const style = document.createElement("style");
+
+    style.id = STYLE_ID;
+    style.textContent = css;
+
+    document.head.appendChild(style);
+
+    const overlay = document.createElement("div");
+
+    overlay.id = MODAL_ID;
+
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute(
+      "aria-labelledby",
+      "cc-dialog-title"
+    );
+
+    overlay.innerHTML = `
+
+      <div class="cc-box">
+
+        <button
+          class="cc-close"
+          type="button"
+          aria-label="閉じる"
+        >
+          ×
+        </button>
+
+        <div class="cc-confetti"></div>
+
+        <h2 class="cc-title" id="cc-dialog-title">
+          🎉 コース達成！
+        </h2>
+
+        <p class="cc-subtitle">
+          おめでとうございます！
+        </p>
+
+        <div class="cc-scene">
+
+          <div class="cc-landscape"></div>
+
+          <img
+            class="cc-rabbit"
+            src="course-clear-rabbit.png"
+            alt="ジャンプするウサギ"
+          >
+
+          <span class="cc-star">
+            ★
+          </span>
+
+        </div>
+
+        <p class="cc-message">
+          ○○海岸コースを<br>
+          ゴールしました！
+        </p>
+
+        <div class="cc-reward">
+
+          <div class="cc-coin">
+            P
+          </div>
+
+          <div class="cc-reward-text">
+
+            <div class="cc-reward-label">
+              達成ボーナス
+            </div>
+
+            <div class="cc-reward-value">
+              ＋500 たまぽ
+            </div>
+
+          </div>
+
+        </div>
+
+        <button
+          class="cc-next"
+          type="button"
+        >
+          次のコースへ
+        </button>
+
+      </div>
+
+    `;
+
+    document.body.appendChild(overlay);
+
+    /* 閉じるボタン */
+
+    overlay
+      .querySelector(".cc-close")
+      .addEventListener("click", closeCourseClear);
+
+    /* 次のコースへ */
+
+    overlay
+      .querySelector(".cc-next")
+      .addEventListener("click", closeCourseClear);
+
+    /* 背景タップ */
+
+    overlay.addEventListener("click", function(event) {
+
+      if (event.target === overlay) {
+        closeCourseClear();
+      }
+
+    });
+
+    /* 紙吹雪生成 */
+
+    const confetti = overlay.querySelector(".cc-confetti");
+
+    const colors = [
+      "#ff4e87",
+      "#ffca28",
+      "#18b6ee",
+      "#ff8733",
+      "#75d5c4",
+      "#b49aff"
+    ];
+
+    for (let i = 0; i < 45; i++) {
+
+      const piece = document.createElement("span");
+
+      piece.className = "cc-piece";
+
+      piece.style.left =
+        (Math.random() * 100) + "%";
+
+      piece.style.backgroundColor =
+        colors[i % colors.length];
+
+      piece.style.animationDuration =
+        (2.8 + Math.random() * 2.5) + "s";
+
+      piece.style.animationDelay =
+        (-Math.random() * 5) + "s";
+
+      piece.style.borderRadius =
+        i % 3 === 0 ? "50%" : "2px";
+
+      confetti.appendChild(piece);
+
+    }
+
+  }
+
+  /* ==========================================
+     モーダルを開く
+     ========================================== */
+
+  function openCourseClear() {
+
+    createModal();
+
+    if (isOpen) return;
+
+    const overlay = document.getElementById(MODAL_ID);
+
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+
+    isOpen = true;
+
+    // 毎回アニメーションを最初から再生
+    overlay.classList.remove("cc-open");
+    void overlay.offsetWidth;
+    overlay.classList.add("cc-open");
+
+    document.body.style.overflow = "hidden";
+
+    overlay.querySelector(".cc-close").focus();
+
+  }
+
+  /* ==========================================
+     モーダルを閉じる
+     ========================================== */
+
+  function closeCourseClear() {
+
+    if (!isOpen) return;
+
+    const overlay = document.getElementById(MODAL_ID);
+
+    overlay.classList.remove("cc-open");
+
+    document.body.style.overflow = previousOverflow;
+
+    isOpen = false;
+
+    if (
+      previousFocus &&
+      typeof previousFocus.focus === "function"
+    ) {
+      previousFocus.focus({ preventScroll: true });
+    }
+
+  }
+
+  /* ==========================================
+     長押しによる発生
+     ========================================== */
+
+  function setupTrigger() {
+
+    const title = document.querySelector(
+      ".walk-course-info h2"
+    );
+
+    if (!title) return;
+
+    function cancelPress() {
+
+      clearTimeout(pressTimer);
+      pressTimer = null;
+
+    }
+
+    function startPress(event) {
+
+      if (event.type === "pointerdown" &&
+          event.button !== 0) {
+        return;
+      }
+
+      cancelPress();
+
+      pressTimer = setTimeout(function() {
+
+        pressTimer = null;
+
+        openCourseClear();
+
+      }, 3000);
+
+    }
+
+    title.addEventListener("pointerdown", startPress);
+    title.addEventListener("pointerup", cancelPress);
+    title.addEventListener("pointerleave", cancelPress);
+    title.addEventListener("pointercancel", cancelPress);
+
+    title.addEventListener("contextmenu", function(event) {
+      event.preventDefault();
+    });
+
+    title.style.touchAction = "manipulation";
+    title.style.userSelect = "none";
+    title.style.webkitUserSelect = "none";
+
+    /* Escキーで閉じる */
+
+    document.addEventListener("keydown", function(event) {
+
+      if (!isOpen) return;
+
+      if (event.key === "Escape") {
+        closeCourseClear();
+      }
+
+      // モーダル内でフォーカスを循環
+      if (event.key === "Tab") {
+
+        const overlay = document.getElementById(MODAL_ID);
+
+        const buttons = Array.from(
+          overlay.querySelectorAll("button")
+        );
+
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+
+        if (event.shiftKey &&
+            document.activeElement === first) {
+
+          event.preventDefault();
+          last.focus();
+
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+
+          event.preventDefault();
+          first.focus();
+
+        }
+
+      }
+
+    });
+
+  }
+
+  /* ==========================================
+     初期化
+     ========================================== */
+
+  window.openCourseClear = openCourseClear;
+  window.closeCourseClear = closeCourseClear;
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      setupTrigger
+    );
+
+  } else {
+
+    setupTrigger();
+
+  }
+
+})();
