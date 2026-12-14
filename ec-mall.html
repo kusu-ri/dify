@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf9ff">
+
+<title>ECモール | ちょたまウォーク</title>
+
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e8f7fd;
+  color: #133d62;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+}
+
+button, a {
+  font: inherit;
+}
+
+.app {
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 18px 16px 40px;
+  background: linear-gradient(
+    180deg,
+    #f0fbff,
+    #dff5ff 65%,
+    #d7f0ff
+  );
+}
+
+/* ヘッダー */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.back {
+  background: white;
+  color: #146895;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 24px;
+  border: 2px solid #b9e6f5;
+  font-weight: 900;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 25px;
+  color: #087fba;
+  font-weight: 900;
+  margin: 0 45px 0 0;
+}
+
+/* ポイント */
+
+.balance {
+  background: white;
+  border: 2px solid white;
+  border-radius: 23px;
+  padding: 19px;
+  text-align: center;
+  box-shadow: 0 6px 18px #1a7ca41a;
+  margin-bottom: 25px;
+}
+
+.balance-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #567c92;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffe0eb;
+  color: #ff5b91;
+  font-size: 29px;
+}
+
+.amount strong {
+  font-size: 39px;
+  color: #103f70;
+  font-weight: 900;
+}
+
+.amount small {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* 商品一覧 */
+
+.section-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: #245776;
+}
+
+.products {
+  display: grid;
+  gap: 15px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  background: white;
+  border: 2px solid white;
+  border-radius: 23px;
+  padding: 13px;
+  text-align: left;
+  box-shadow: 0 5px 15px #147ba51c;
+  cursor: pointer;
+  transition: transform .12s;
+}
+
+.product:active {
+  transform: scale(.98);
+}
+
+/* 商品イラスト */
+
+.product-image {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 53px;
+  background: linear-gradient(145deg,#fff7df,#ffebc4);
+}
+
+.product:nth-child(2) .product-image {
+  background: linear-gradient(145deg,#f8eedc,#e7d5b6);
+}
+
+.product:nth-child(3) .product-image {
+  background: linear-gradient(145deg,#e5f5ff,#cce8fa);
+}
+
+.product:nth-child(4) .product-image {
+  background: linear-gradient(145deg,#fff0e9,#ffdccc);
+}
+
+.product:nth-child(5) .product-image {
+  background: linear-gradient(145deg,#ffe6e6,#ffcaca);
+}
+
+.product:nth-child(6) .product-image {
+  background: linear-gradient(145deg,#fff0df,#ffd9ad);
+}
+
+/* 商品情報 */
+
+.product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: #164c77;
+  line-height: 1.5;
+}
+
+.product-point {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #66879a;
+  font-weight: 800;
+}
+
+.product-point strong {
+  font-size: 23px;
+  color: #f28b28;
+  font-weight: 900;
+}
+
+.product-point small {
+  font-size: 13px;
+  color: #f28b28;
+}
+
+.arrow {
+  font-size: 24px;
+  font-weight: 900;
+  color: #46a9d4;
+}
+
+.product:focus-visible,
+.back:focus-visible,
+.close:focus-visible {
+  outline: 3px solid #0b63ac;
+  outline-offset: 3px;
+}
+
+/* モーダル */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0a2b4e80;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.dialog {
+  width: min(100%, 350px);
+  background: white;
+  border-radius: 25px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px #0003;
+}
+
+.dialog-image {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 15px;
+  border-radius: 22px;
+  background: #fff2df;
+  display: grid;
+  place-items: center;
+  font-size: 70px;
+}
+
+.dialog h2 {
+  font-size: 21px;
+  color: #087fba;
+  margin: 0 0 12px;
+}
+
+.dialog-point {
+  font-size: 17px;
+  font-weight: 900;
+  color: #f28b28;
+  margin-bottom: 12px;
+}
+
+.dialog p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #58788d;
+}
+
+.close {
+  width: 100%;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px;
+  background: #27a9e5;
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* 小さい画面 */
+
+@media(max-width:360px) {
+  .app {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .product {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .product-image {
+    width: 85px;
+    height: 85px;
+    font-size: 43px;
+  }
+
+  .product-name {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <a href="point-exchange.html" class="back">‹ 戻る</a>
+  <h1>ECモール</h1>
+</header>
+
+<section class="balance">
+  <div class="balance-label">現在の保有ポイント</div>
+
+  <div class="amount">
+    <span class="star" aria-hidden="true">★</span>
+    <strong>50</strong>
+    <small>pt</small>
+  </div>
+</section>
+
+<h2 class="section-title">商品を選んでください</h2>
+
+<div class="products" id="products"></div>
+
+</main>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+
+    <div class="dialog-image" id="dialog-image"></div>
+
+    <h2 id="dialog-title"></h2>
+
+    <div class="dialog-point" id="dialog-point"></div>
+
+    <p id="dialog-message"></p>
+
+    <button class="close" type="button" id="close">
+      閉じる
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+const products = [
+  {
+    name: "二十世紀梨",
+    point: 20,
+    icon: "🍐"
+  },
+  {
+    name: "出雲そば",
+    point: 15,
+    icon: "🍜"
+  },
+  {
+    name: "しじみの詰め合わせ",
+    point: 25,
+    icon: "🐚"
+  },
+  {
+    name: "鳥取砂丘らっきょう",
+    point: 10,
+    icon: "🧅"
+  },
+  {
+    name: "和牛の詰め合わせ",
+    point: 80,
+    icon: "🥩"
+  },
+  {
+    name: "松葉がに",
+    point: 100,
+    icon: "🦀"
+  }
+];
+
+const balance = 50;
+
+const list = document.getElementById("products");
+
+const overlay = document.getElementById("overlay");
+const dialogTitle = document.getElementById("dialog-title");
+const dialogImage = document.getElementById("dialog-image");
+const dialogPoint = document.getElementById("dialog-point");
+const dialogMessage = document.getElementById("dialog-message");
+const closeButton = document.getElementById("close");
+
+let lastButton = null;
+
+products.forEach(product => {
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "product";
+
+  const image = document.createElement("div");
+  image.className = "product-image";
+  image.setAttribute("aria-hidden", "true");
+  image.textContent = product.icon;
+
+  const info = document.createElement("div");
+  info.className = "product-info";
+
+  const name = document.createElement("div");
+  name.className = "product-name";
+  name.textContent = product.name;
+
+  const point = document.createElement("div");
+  point.className = "product-point";
+
+  const number = document.createElement("strong");
+  number.textContent = product.point;
+
+  const unit = document.createElement("small");
+  unit.textContent = " pt";
+
+  point.append(number, unit);
+  info.append(name, point);
+
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "›";
+
+  button.append(image, info, arrow);
+
+  button.addEventListener("click", () => {
+
+    lastButton = button;
+
+    dialogTitle.textContent = product.name;
+    dialogImage.textContent = product.icon;
+    dialogPoint.textContent = product.point + " pt";
+
+    if(product.point <= balance) {
+      dialogMessage.textContent =
+        "この商品は交換可能です。";
+    } else {
+      dialogMessage.textContent =
+        "交換に必要なポイントが不足しています。";
+    }
+
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+    closeButton.focus();
+
+  });
+
+  list.appendChild(button);
+
+});
+
+function hideDialog() {
+  overlay.classList.remove("show");
+  overlay.setAttribute("aria-hidden", "true");
+
+  if(lastButton) {
+    lastButton.focus();
+  }
+}
+
+closeButton.addEventListener("click", hideDialog);
+
+overlay.addEventListener("click", event => {
+  if(event.target === overlay) {
+    hideDialog();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && overlay.classList.contains("show")) {
+    hideDialog();
+  }
+});
+
+</script>
+
+</body>
+</html>
