@@ -31,15 +31,8 @@ button, a {
   min-height: 100dvh;
   margin: auto;
   padding: 18px 16px 40px;
-  background: linear-gradient(
-    180deg,
-    #f0fbff,
-    #dff5ff 65%,
-    #d7f0ff
-  );
+  background: linear-gradient(180deg,#f0fbff,#dff5ff 65%,#d7f0ff);
 }
-
-/* ヘッダー */
 
 header {
   display: flex;
@@ -69,11 +62,8 @@ h1 {
   margin: 0 45px 0 0;
 }
 
-/* ポイント */
-
 .balance {
   background: white;
-  border: 2px solid white;
   border-radius: 23px;
   padding: 19px;
   text-align: center;
@@ -117,8 +107,6 @@ h1 {
   font-weight: 900;
 }
 
-/* 商品一覧 */
-
 .section-title {
   font-size: 18px;
   font-weight: 900;
@@ -143,14 +131,11 @@ h1 {
   text-align: left;
   box-shadow: 0 5px 15px #147ba51c;
   cursor: pointer;
-  transition: transform .12s;
 }
 
 .product:active {
   transform: scale(.98);
 }
-
-/* 商品イラスト */
 
 .product-image {
   width: 105px;
@@ -162,28 +147,6 @@ h1 {
   font-size: 53px;
   background: linear-gradient(145deg,#fff7df,#ffebc4);
 }
-
-.product:nth-child(2) .product-image {
-  background: linear-gradient(145deg,#f8eedc,#e7d5b6);
-}
-
-.product:nth-child(3) .product-image {
-  background: linear-gradient(145deg,#e5f5ff,#cce8fa);
-}
-
-.product:nth-child(4) .product-image {
-  background: linear-gradient(145deg,#fff0e9,#ffdccc);
-}
-
-.product:nth-child(5) .product-image {
-  background: linear-gradient(145deg,#ffe6e6,#ffcaca);
-}
-
-.product:nth-child(6) .product-image {
-  background: linear-gradient(145deg,#fff0df,#ffd9ad);
-}
-
-/* 商品情報 */
 
 .product-info {
   flex: 1;
@@ -210,22 +173,10 @@ h1 {
   font-weight: 900;
 }
 
-.product-point small {
-  font-size: 13px;
-  color: #f28b28;
-}
-
 .arrow {
   font-size: 24px;
   font-weight: 900;
   color: #46a9d4;
-}
-
-.product:focus-visible,
-.back:focus-visible,
-.close:focus-visible {
-  outline: 3px solid #0b63ac;
-  outline-offset: 3px;
 }
 
 /* モーダル */
@@ -254,41 +205,99 @@ h1 {
   box-shadow: 0 15px 40px #0003;
 }
 
+.dialog h2 {
+  font-size: 22px;
+  color: #087fba;
+  margin: 0 0 17px;
+  font-weight: 900;
+}
+
 .dialog-image {
-  width: 125px;
-  height: 125px;
+  width: 130px;
+  height: 130px;
   margin: 0 auto 15px;
   border-radius: 22px;
   background: #fff2df;
   display: grid;
   place-items: center;
-  font-size: 70px;
+  font-size: 72px;
 }
 
-.dialog h2 {
-  font-size: 21px;
-  color: #087fba;
-  margin: 0 0 12px;
+.dialog-name {
+  font-size: 19px;
+  font-weight: 900;
+  color: #164c77;
+  margin-bottom: 10px;
 }
 
 .dialog-point {
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 900;
   color: #f28b28;
   margin-bottom: 12px;
 }
 
-.dialog p {
+.dialog-status {
   font-size: 14px;
-  line-height: 1.7;
-  color: #58788d;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: #159d72;
+}
+
+.dialog-status.insufficient {
+  color: #e35b68;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.dialog-buttons button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 8px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
 }
 
 .close {
+  background: #e8f2f8;
+  color: #326887;
+}
+
+.exchange {
+  background: #27a9e5;
+  color: white;
+}
+
+.exchange:disabled {
+  background: #cbd7df;
+  color: #718797;
+  cursor: not-allowed;
+}
+
+.complete-icon {
+  font-size: 65px;
+  color: #28bd87;
+  margin-bottom: 15px;
+}
+
+.complete-message {
+  font-size: 16px;
+  font-weight: 800;
+  color: #567c92;
+  margin-bottom: 25px;
+}
+
+.complete-close {
   width: 100%;
   border: 0;
   border-radius: 25px;
-  padding: 13px;
+  padding: 14px;
   background: #27a9e5;
   color: white;
   font-size: 16px;
@@ -296,7 +305,11 @@ h1 {
   cursor: pointer;
 }
 
-/* 小さい画面 */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0b63ac;
+  outline-offset: 3px;
+}
 
 @media(max-width:360px) {
   .app {
@@ -340,7 +353,7 @@ h1 {
 
   <div class="amount">
     <span class="star" aria-hidden="true">★</span>
-    <strong>50</strong>
+    <strong id="balance">50</strong>
     <small>pt</small>
   </div>
 </section>
@@ -351,18 +364,52 @@ h1 {
 
 </main>
 
-<div class="overlay" id="overlay" aria-hidden="true">
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+<!-- 交換確認モーダル -->
+
+<div class="overlay" id="confirm-overlay" aria-hidden="true">
+
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+
+    <h2 id="confirm-title">交換しますか？</h2>
 
     <div class="dialog-image" id="dialog-image"></div>
 
-    <h2 id="dialog-title"></h2>
+    <div class="dialog-name" id="dialog-name"></div>
 
     <div class="dialog-point" id="dialog-point"></div>
 
-    <p id="dialog-message"></p>
+    <div class="dialog-status" id="dialog-status"></div>
 
-    <button class="close" type="button" id="close">
+    <div class="dialog-buttons">
+
+      <button type="button" class="close" id="cancel">
+        閉じる
+      </button>
+
+      <button type="button" class="exchange" id="exchange">
+        交換する
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- 交換完了モーダル -->
+
+<div class="overlay" id="complete-overlay" aria-hidden="true">
+
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+
+    <div class="complete-icon" aria-hidden="true">✓</div>
+
+    <h2 id="complete-title">交換完了しました</h2>
+
+    <div class="complete-message">
+      ポイントの交換が完了しました。
+    </div>
+
+    <button type="button" class="complete-close" id="complete-close">
       閉じる
     </button>
 
@@ -372,50 +419,81 @@ h1 {
 <script>
 
 const products = [
-  {
-    name: "二十世紀梨",
-    point: 20,
-    icon: "🍐"
-  },
-  {
-    name: "出雲そば",
-    point: 15,
-    icon: "🍜"
-  },
-  {
-    name: "しじみの詰め合わせ",
-    point: 25,
-    icon: "🐚"
-  },
-  {
-    name: "鳥取砂丘らっきょう",
-    point: 10,
-    icon: "🧅"
-  },
-  {
-    name: "和牛の詰め合わせ",
-    point: 80,
-    icon: "🥩"
-  },
-  {
-    name: "松葉がに",
-    point: 100,
-    icon: "🦀"
-  }
+  {name:"二十世紀梨",point:20,icon:"🍐"},
+  {name:"出雲そば",point:15,icon:"🍜"},
+  {name:"しじみの詰め合わせ",point:25,icon:"🐚"},
+  {name:"鳥取砂丘らっきょう",point:10,icon:"🧅"},
+  {name:"和牛の詰め合わせ",point:80,icon:"🥩"},
+  {name:"松葉がに",point:100,icon:"🦀"}
 ];
 
-const balance = 50;
+let balance = 50;
+let selectedProduct = null;
+let lastButton = null;
 
 const list = document.getElementById("products");
+const balanceDisplay = document.getElementById("balance");
 
-const overlay = document.getElementById("overlay");
-const dialogTitle = document.getElementById("dialog-title");
+const confirmOverlay = document.getElementById("confirm-overlay");
+const completeOverlay = document.getElementById("complete-overlay");
+
 const dialogImage = document.getElementById("dialog-image");
+const dialogName = document.getElementById("dialog-name");
 const dialogPoint = document.getElementById("dialog-point");
-const dialogMessage = document.getElementById("dialog-message");
-const closeButton = document.getElementById("close");
+const dialogStatus = document.getElementById("dialog-status");
 
-let lastButton = null;
+const cancelButton = document.getElementById("cancel");
+const exchangeButton = document.getElementById("exchange");
+const completeCloseButton = document.getElementById("complete-close");
+
+function updateBalance() {
+  balanceDisplay.textContent = balance;
+}
+
+function openConfirm(product, button) {
+
+  selectedProduct = product;
+  lastButton = button;
+
+  dialogImage.textContent = product.icon;
+  dialogName.textContent = product.name;
+  dialogPoint.textContent = product.point + " pt";
+
+  const canExchange = product.point <= balance;
+
+  dialogStatus.textContent = canExchange
+    ? "✓ 交換可能"
+    : "ポイントが不足しています";
+
+  dialogStatus.classList.toggle("insufficient", !canExchange);
+
+  exchangeButton.disabled = !canExchange;
+
+  confirmOverlay.classList.add("show");
+  confirmOverlay.setAttribute("aria-hidden", "false");
+
+  cancelButton.focus();
+}
+
+function closeConfirm() {
+
+  confirmOverlay.classList.remove("show");
+  confirmOverlay.setAttribute("aria-hidden", "true");
+
+  if(lastButton) {
+    lastButton.focus();
+  }
+}
+
+function closeComplete() {
+
+  completeOverlay.classList.remove("show");
+  completeOverlay.setAttribute("aria-hidden", "true");
+
+  if(lastButton) {
+    lastButton.focus();
+  }
+}
 
 products.forEach(product => {
 
@@ -425,8 +503,8 @@ products.forEach(product => {
 
   const image = document.createElement("div");
   image.className = "product-image";
-  image.setAttribute("aria-hidden", "true");
   image.textContent = product.icon;
+  image.setAttribute("aria-hidden", "true");
 
   const info = document.createElement("div");
   info.className = "product-info";
@@ -437,70 +515,67 @@ products.forEach(product => {
 
   const point = document.createElement("div");
   point.className = "product-point";
-
-  const number = document.createElement("strong");
-  number.textContent = product.point;
-
-  const unit = document.createElement("small");
-  unit.textContent = " pt";
-
-  point.append(number, unit);
-  info.append(name, point);
+  point.textContent = product.point + " pt";
 
   const arrow = document.createElement("span");
   arrow.className = "arrow";
-  arrow.setAttribute("aria-hidden", "true");
   arrow.textContent = "›";
+  arrow.setAttribute("aria-hidden", "true");
 
+  info.append(name, point);
   button.append(image, info, arrow);
 
   button.addEventListener("click", () => {
-
-    lastButton = button;
-
-    dialogTitle.textContent = product.name;
-    dialogImage.textContent = product.icon;
-    dialogPoint.textContent = product.point + " pt";
-
-    if(product.point <= balance) {
-      dialogMessage.textContent =
-        "この商品は交換可能です。";
-    } else {
-      dialogMessage.textContent =
-        "交換に必要なポイントが不足しています。";
-    }
-
-    overlay.classList.add("show");
-    overlay.setAttribute("aria-hidden", "false");
-    closeButton.focus();
-
+    openConfirm(product, button);
   });
 
   list.appendChild(button);
-
 });
 
-function hideDialog() {
-  overlay.classList.remove("show");
-  overlay.setAttribute("aria-hidden", "true");
+cancelButton.addEventListener("click", closeConfirm);
 
-  if(lastButton) {
-    lastButton.focus();
+exchangeButton.addEventListener("click", () => {
+
+  if(!selectedProduct) return;
+
+  if(selectedProduct.point > balance) return;
+
+  balance -= selectedProduct.point;
+  updateBalance();
+
+  confirmOverlay.classList.remove("show");
+  confirmOverlay.setAttribute("aria-hidden", "true");
+
+  completeOverlay.classList.add("show");
+  completeOverlay.setAttribute("aria-hidden", "false");
+
+  completeCloseButton.focus();
+});
+
+completeCloseButton.addEventListener("click", closeComplete);
+
+confirmOverlay.addEventListener("click", event => {
+  if(event.target === confirmOverlay) {
+    closeConfirm();
   }
-}
+});
 
-closeButton.addEventListener("click", hideDialog);
-
-overlay.addEventListener("click", event => {
-  if(event.target === overlay) {
-    hideDialog();
+completeOverlay.addEventListener("click", event => {
+  if(event.target === completeOverlay) {
+    closeComplete();
   }
 });
 
 document.addEventListener("keydown", event => {
-  if(event.key === "Escape" && overlay.classList.contains("show")) {
-    hideDialog();
+
+  if(event.key !== "Escape") return;
+
+  if(completeOverlay.classList.contains("show")) {
+    closeComplete();
+  } else if(confirmOverlay.classList.contains("show")) {
+    closeConfirm();
   }
+
 });
 
 </script>
