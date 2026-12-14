@@ -28,9 +28,15 @@ const overlay=document.getElementById('overlay'), title=document.getElementById(
 
       window.location.href = 'ec-mall.html';
       return;
+  
 
     }
+if(button.dataset.name === '銀行の特典に交換する') {
 
+  window.location.href = 'bank-benefits.html';
+  return;
+
+}
     lastButton = button;
 
     title.textContent = button.dataset.name;
