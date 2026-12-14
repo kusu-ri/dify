@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf9ff">
+<title>銀行の特典 | ちょたまウォーク</title>
+
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#e8f7fd;
+  color:#133d62;
+  font-family:'M PLUS Rounded 1c',sans-serif;
+}
+
+button,a{font:inherit}
+
+.app{
+  max-width:430px;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:auto;
+  padding:18px 16px 40px;
+  background:linear-gradient(180deg,#f0fbff,#dff5ff 65%,#d7f0ff);
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.back{
+  background:white;
+  color:#146895;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:24px;
+  border:2px solid #b9e6f5;
+  font-weight:900;
+  font-size:15px;
+  white-space:nowrap;
+}
+
+h1{
+  flex:1;
+  text-align:center;
+  font-size:22px;
+  color:#087fba;
+  font-weight:900;
+  margin:0 35px 0 0;
+}
+
+.balance{
+  background:white;
+  border-radius:23px;
+  padding:19px;
+  text-align:center;
+  box-shadow:0 6px 18px #1a7ca41a;
+  margin-bottom:25px;
+}
+
+.balance-label{
+  font-size:15px;
+  font-weight:800;
+  color:#567c92;
+}
+
+.amount{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:8px;
+}
+
+.star{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#ffe0eb;
+  color:#ff5b91;
+  font-size:29px;
+}
+
+.amount strong{
+  font-size:39px;
+  color:#103f70;
+  font-weight:900;
+}
+
+.amount small{
+  font-size:18px;
+  font-weight:900;
+}
+
+.section-title{
+  font-size:18px;
+  font-weight:900;
+  margin-bottom:16px;
+  color:#245776;
+}
+
+.products{
+  display:grid;
+  gap:15px;
+}
+
+.product{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  background:white;
+  border:2px solid white;
+  border-radius:23px;
+  padding:13px;
+  text-align:left;
+  box-shadow:0 5px 15px #147ba51c;
+  cursor:pointer;
+  transition:transform .12s;
+}
+
+.product:active{
+  transform:scale(.98);
+}
+
+.product-image{
+  width:105px;
+  height:105px;
+  flex-shrink:0;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:49px;
+  background:linear-gradient(145deg,#e5f5ff,#cce8fa);
+}
+
+.product-info{
+  flex:1;
+  min-width:0;
+}
+
+.product-name{
+  font-size:16px;
+  font-weight:900;
+  color:#164c77;
+  line-height:1.5;
+}
+
+.product-point{
+  margin-top:12px;
+  font-size:19px;
+  color:#f28b28;
+  font-weight:900;
+}
+
+.arrow{
+  font-size:24px;
+  font-weight:900;
+  color:#46a9d4;
+}
+
+/* モーダル */
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#0a2b4e80;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.dialog{
+  width:min(100%,350px);
+  max-height:90vh;
+  overflow-y:auto;
+  background:white;
+  border-radius:25px;
+  padding:25px 20px;
+  text-align:center;
+  box-shadow:0 15px 40px #0003;
+}
+
+.dialog h2{
+  font-size:22px;
+  color:#087fba;
+  margin:0 0 17px;
+  font-weight:900;
+}
+
+.dialog-image{
+  width:130px;
+  height:130px;
+  margin:0 auto 15px;
+  border-radius:22px;
+  background:#e5f5ff;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+}
+
+.dialog-name{
+  font-size:19px;
+  font-weight:900;
+  color:#164c77;
+  margin-bottom:10px;
+}
+
+.dialog-point{
+  font-size:22px;
+  font-weight:900;
+  color:#f28b28;
+  margin-bottom:12px;
+}
+
+.dialog-status{
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:20px;
+  color:#159d72;
+}
+
+.dialog-status.insufficient{
+  color:#e35b68;
+}
+
+.dialog-buttons{
+  display:flex;
+  gap:12px;
+}
+
+.dialog-buttons button{
+  flex:1;
+  min-width:0;
+  border:0;
+  border-radius:25px;
+  padding:13px 8px;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.close{
+  background:#e8f2f8;
+  color:#326887;
+}
+
+.exchange{
+  background:#27a9e5;
+  color:white;
+}
+
+.exchange:disabled{
+  background:#cbd7df;
+  color:#718797;
+  cursor:not-allowed;
+}
+
+.complete-icon{
+  font-size:65px;
+  color:#28bd87;
+  margin-bottom:15px;
+}
+
+.complete-message{
+  font-size:16px;
+  font-weight:800;
+  color:#567c92;
+  margin-bottom:25px;
+}
+
+.complete-close{
+  width:100%;
+  border:0;
+  border-radius:25px;
+  padding:14px;
+  background:#27a9e5;
+  color:white;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible{
+  outline:3px solid #0b63ac;
+  outline-offset:3px;
+}
+
+@media(max-width:360px){
+  .app{
+    padding-left:10px;
+    padding-right:10px;
+  }
+
+  .product{
+    gap:10px;
+    padding:10px;
+  }
+
+  .product-image{
+    width:85px;
+    height:85px;
+    font-size:40px;
+  }
+
+  .product-name{
+    font-size:14px;
+  }
+
+  h1{
+    font-size:19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <a href="point-exchange.html" class="back">‹ 戻る</a>
+  <h1>銀行の特典</h1>
+</header>
+
+<section class="balance">
+  <div class="balance-label">現在の保有ポイント</div>
+
+  <div class="amount">
+    <span class="star" aria-hidden="true">★</span>
+    <strong id="balance">50</strong>
+    <small>pt</small>
+  </div>
+</section>
+
+<h2 class="section-title">特典を選んでください</h2>
+
+<div class="products" id="products"></div>
+
+</main>
+
+<!-- 交換確認モーダル -->
+
+<div class="overlay" id="confirm-overlay" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+
+    <h2 id="confirm-title">交換しますか？</h2>
+
+    <div class="dialog-image" id="dialog-image"></div>
+    <div class="dialog-name" id="dialog-name"></div>
+    <div class="dialog-point" id="dialog-point"></div>
+    <div class="dialog-status" id="dialog-status"></div>
+
+    <div class="dialog-buttons">
+      <button type="button" class="close" id="cancel">閉じる</button>
+      <button type="button" class="exchange" id="exchange">交換する</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 交換完了モーダル -->
+
+<div class="overlay" id="complete-overlay" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+
+    <div class="complete-icon" aria-hidden="true">✓</div>
+
+    <h2 id="complete-title">交換完了しました</h2>
+
+    <div class="complete-message">
+      ポイントの交換が完了しました。
+    </div>
+
+    <button type="button" class="complete-close" id="complete-close">
+      閉じる
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+/* 特典一覧 */
+
+const products = [
+  {
+    name:"ATM利用手数料無料（月3回）",
+    point:15,
+    icon:"🏧"
+  },
+  {
+    name:"振込手数料無料（月1回）",
+    point:20,
+    icon:"💸"
+  },
+  {
+    name:"キャッシュカード再発行手数料無料",
+    point:30,
+    icon:"💳"
+  },
+  {
+    name:"貸金庫利用料割引",
+    point:40,
+    icon:"🔐"
+  },
+  {
+    name:"定期預金の金利優遇",
+    point:50,
+    icon:"💰"
+  },
+  {
+    name:"住宅ローン関連手数料の割引",
+    point:80,
+    icon:"🏠"
+  }
+];
+
+/* 初期ポイント */
+
+let balance = 50;
+
+let selectedProduct = null;
+let lastButton = null;
+
+const list = document.getElementById("products");
+const balanceDisplay = document.getElementById("balance");
+
+const confirmOverlay = document.getElementById("confirm-overlay");
+const completeOverlay = document.getElementById("complete-overlay");
+
+const dialogImage = document.getElementById("dialog-image");
+const dialogName = document.getElementById("dialog-name");
+const dialogPoint = document.getElementById("dialog-point");
+const dialogStatus = document.getElementById("dialog-status");
+
+const cancelButton = document.getElementById("cancel");
+const exchangeButton = document.getElementById("exchange");
+const completeCloseButton = document.getElementById("complete-close");
+
+/* ポイント更新 */
+
+function updateBalance(){
+  balanceDisplay.textContent = balance;
+}
+
+/* 交換確認 */
+
+function openConfirm(product,button){
+
+  selectedProduct = product;
+  lastButton = button;
+
+  dialogImage.textContent = product.icon;
+  dialogName.textContent = product.name;
+  dialogPoint.textContent = product.point + " pt";
+
+  const canExchange = product.point <= balance;
+
+  dialogStatus.textContent = canExchange
+    ? "✓ 交換可能"
+    : "ポイントが不足しています";
+
+  dialogStatus.classList.toggle("insufficient",!canExchange);
+
+  exchangeButton.disabled = !canExchange;
+
+  confirmOverlay.classList.add("show");
+  confirmOverlay.setAttribute("aria-hidden","false");
+
+  cancelButton.focus();
+}
+
+/* 確認モーダルを閉じる */
+
+function closeConfirm(){
+
+  confirmOverlay.classList.remove("show");
+  confirmOverlay.setAttribute("aria-hidden","true");
+
+  if(lastButton){
+    lastButton.focus();
+  }
+}
+
+/* 完了モーダルを閉じる */
+
+function closeComplete(){
+
+  completeOverlay.classList.remove("show");
+  completeOverlay.setAttribute("aria-hidden","true");
+
+  if(lastButton){
+    lastButton.focus();
+  }
+}
+
+/* 特典一覧を作成 */
+
+products.forEach(product=>{
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "product";
+
+  const image = document.createElement("div");
+  image.className = "product-image";
+  image.textContent = product.icon;
+  image.setAttribute("aria-hidden","true");
+
+  const info = document.createElement("div");
+  info.className = "product-info";
+
+  const name = document.createElement("div");
+  name.className = "product-name";
+  name.textContent = product.name;
+
+  const point = document.createElement("div");
+  point.className = "product-point";
+  point.textContent = product.point + " pt";
+
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "›";
+  arrow.setAttribute("aria-hidden","true");
+
+  info.append(name,point);
+
+  button.append(image,info,arrow);
+
+  button.addEventListener("click",()=>{
+    openConfirm(product,button);
+  });
+
+  list.appendChild(button);
+});
+
+/* 閉じる */
+
+cancelButton.addEventListener("click",closeConfirm);
+
+/* 交換する */
+
+exchangeButton.addEventListener("click",()=>{
+
+  if(!selectedProduct) return;
+
+  if(selectedProduct.point > balance) return;
+
+  balance -= selectedProduct.point;
+
+  updateBalance();
+
+  confirmOverlay.classList.remove("show");
+  confirmOverlay.setAttribute("aria-hidden","true");
+
+  completeOverlay.classList.add("show");
+  completeOverlay.setAttribute("aria-hidden","false");
+
+  completeCloseButton.focus();
+});
+
+/* 完了画面を閉じる */
+
+completeCloseButton.addEventListener("click",closeComplete);
+
+/* 背景を押したとき */
+
+confirmOverlay.addEventListener("click",event=>{
+  if(event.target===confirmOverlay){
+    closeConfirm();
+  }
+});
+
+completeOverlay.addEventListener("click",event=>{
+  if(event.target===completeOverlay){
+    closeComplete();
+  }
+});
+
+/* Escapeキー */
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key!=="Escape") return;
+
+  if(completeOverlay.classList.contains("show")){
+    closeComplete();
+  }
+  else if(confirmOverlay.classList.contains("show")){
+    closeConfirm();
+  }
+
+});
+
+</script>
+</body>
+</html>
