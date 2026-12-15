@@ -5,7 +5,18 @@
 <title>歩数データ | ちょたまウォーク</title>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e8f7fd;color:#153d60;font-family:'M PLUS Rounded 1c',sans-serif}button,a{font:inherit}button{cursor:pointer}.app{max-width:430px;min-height:100vh;margin:auto;padding:16px 13px 35px;background:linear-gradient(180deg,#f0fbff,#e3f7ff 60%,#dff3ff)}.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.back{flex-shrink:0;text-decoration:none;background:#fff;color:#146895;border:2px solid #b7e5f3;border-radius:22px;padding:9px 12px;font-size:14px;font-weight:900;box-shadow:0 3px 9px #187da21a}.top h1{flex:1;margin:0 47px 0 0;text-align:center;color:#087fba;font-size:24px;font-weight:900}.card{background:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 5px 16px #137ca21a;margin-bottom:13px}.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.month-nav button{width:42px;height:42px;border:0;border-radius:50%;background:#eaf7fd;color:#1685b6;font-size:25px;font-weight:900}.month-nav button:disabled{opacity:.22;cursor:default}.month-label{font-size:20px;font-weight:900;color:#164e78}.sub{font-size:12px;color:#628399;font-weight:700}.total{display:flex;align-items:baseline;gap:7px;margin:10px 0 2px}.total strong{font-size:40px;letter-spacing:-1px;color:#0b5a96;font-weight:900}.total span{font-size:16px;font-weight:900}.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chart-head h2{font-size:17px;margin:0;font-weight:900}.chart-wrap{position:relative;width:100%;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}.chart-tip{border-radius:14px;background:#eaf8ff;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:900}.chart-tip span{font-size:13px;color:#3e7898}.chart-tip strong{font-size:19px;color:#0963a2}.days-title{margin:0 0 10px;font-size:17px;font-weight:900}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.day{min-width:0;border:1px solid #e0edf4;background:#f7fbfe;border-radius:11px;padding:8px 2px;text-align:center;color:#215a7b;min-height:56px}.day .n{display:block;font-size:12px;font-weight:800}.day .v{display:block;font-size:10px;font-weight:900;margin-top:5px}.day.selected{background:#daf3ff;border:2px solid #18a4d9;padding:7px 1px}.day:disabled{opacity:.35;cursor:default}.empty{color:#7795a5;font-size:13px;line-height:1.7}.note{margin:13px 4px;color:#5b8298;font-size:12px;font-weight:700;line-height:1.6}button:focus-visible,a:focus-visible{outline:3px solid #155cba;outline-offset:3px}@media(max-width:350px){.app{padding-left:8px;padding-right:8px}.card{padding:14px 10px}.day{padding:7px 0}.day .v{font-size:9px}}
+*{box-sizing:border-box}body{margin:0;background:#e8f7fd;color:#153d60;font-family:'M PLUS Rounded 1c',sans-serif}button,a{font:inherit}button{cursor:pointer}.app{max-width:430px;min-height:100vh;margin:auto;padding:16px 13px 35px;background:linear-gradient(180deg,#f0fbff,#e3f7ff 60%,#dff3ff)}.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.back{flex-shrink:0;text-decoration:none;background:#fff;color:#146895;border:2px solid #b7e5f3;border-radius:22px;padding:9px 12px;font-size:14px;font-weight:900;box-shadow:0 3px 9px #187da21a}.top h1{flex:1;margin:0 47px 0 0;text-align:center;color:#087fba;font-size:24px;font-weight:900}.card{background:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 5px 16px #137ca21a;margin-bottom:13px}.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.month-nav button{
+  min-width:72px;
+  height:36px;
+  padding:0 9px;
+  border:0;
+  border-radius:20px;
+  background:#eaf7fd;
+  color:#1685b6;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}.month-nav button:disabled{opacity:.22;cursor:default}.month-label{font-size:20px;font-weight:900;color:#164e78}.sub{font-size:12px;color:#628399;font-weight:700}.total{display:flex;align-items:baseline;gap:7px;margin:10px 0 2px}.total strong{font-size:40px;letter-spacing:-1px;color:#0b5a96;font-weight:900}.total span{font-size:16px;font-weight:900}.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.chart-head h2{font-size:17px;margin:0;font-weight:900}.chart-wrap{position:relative;width:100%;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}.chart-tip{border-radius:14px;background:#eaf8ff;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:900}.chart-tip span{font-size:13px;color:#3e7898}.chart-tip strong{font-size:19px;color:#0963a2}.days-title{margin:0 0 10px;font-size:17px;font-weight:900}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.day{min-width:0;border:1px solid #e0edf4;background:#f7fbfe;border-radius:11px;padding:8px 2px;text-align:center;color:#215a7b;min-height:56px}.day .n{display:block;font-size:12px;font-weight:800}.day .v{display:block;font-size:10px;font-weight:900;margin-top:5px}.day.selected{background:#daf3ff;border:2px solid #18a4d9;padding:7px 1px}.day:disabled{opacity:.35;cursor:default}.empty{color:#7795a5;font-size:13px;line-height:1.7}.note{margin:13px 4px;color:#5b8298;font-size:12px;font-weight:700;line-height:1.6}button:focus-visible,a:focus-visible{outline:3px solid #155cba;outline-offset:3px}@media(max-width:350px){.app{padding-left:8px;padding-right:8px}.card{padding:14px 10px}.day{padding:7px 0}.day .v{font-size:9px}}
 
 /* Calendar: weekdays and weekend / holiday colors */
 .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 8px;text-align:center;font-size:13px;font-weight:900;color:#426b85}
@@ -23,7 +34,17 @@
 </head>
 <body><main class="app">
 <header class="top"><a href="index.html" class="back">‹ 戻る</a><h1>歩数データ</h1></header>
-<section class="card"><div class="month-nav"><button id="prev" type="button" aria-label="前月">‹</button><div class="month-label" id="month"></div><button id="next" type="button" aria-label="翌月">›</button></div><div class="sub" style="margin-top:12px">この月の合計歩数</div><div class="total"><strong id="total">0</strong><span>歩</span></div></section>
+<section class="card">
+  <div class="month-nav">
+    <button id="prev" type="button" aria-label="前月">‹ 前月</button>
+    <div class="month-label" id="month"></div>
+    <button id="next" type="button" aria-label="翌月">翌月 ›</button>
+  </div>
+  <div class="sub" style="margin-top:12px">この月の合計歩数</div>
+  <div class="total">
+    <strong id="total">0</strong><span>歩</span>
+  </div>
+</section>
 <section class="card"><div class="chart-head"><h2>日別歩数の推移</h2><span class="sub">歩</span></div><div class="chart-wrap" id="chart" aria-label="日別歩数の折れ線グラフ"></div><div class="chart-tip" aria-live="polite"><span id="selected-date">日付を選択</span><strong id="selected-value">-</strong></div></section>
 <section class="card"><h2 class="days-title">日付ごとの歩数</h2><div class="weekdays" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div class="days" id="days"></div></section>
 <p class="note">表示できるのは今月と前月の歩数記録です。</p>
