@@ -18,9 +18,10 @@ function init(){
  scene.onclick=null;rabbit.src='walk-rabbit.png';rabbit.alt='海岸コースを歩くウサギ';
  progress=$('.walk-progress-value');remaining=$('.walk-remaining strong');
  const style=document.createElement('style');style.textContent=`
- .walk-course-photo.cw-v2{position:relative!important;isolation:isolate;background-image:url('course-clear-bg.png')!important;background-size:100% 100%!important;background-position:center!important;}
+ .walk-course-photo.cw-v2{position:relative!important;isolation:isolate;height:420px!important;background-image:url('course-clear-bg.png')!important;background-size:100% 100%!important;background-position:center!important;}
+ @media(max-width:360px){.walk-course-photo.cw-v2{height:380px!important}}
  .cw-v2 .walk-character-area{display:block!important;position:static!important;width:0!important;height:0!important;}
- .cw-v2 .walk-rabbit{display:block!important;position:absolute!important;left:30%!important;top:84%!important;bottom:auto!important;right:auto!important;width:clamp(52px,16%,78px)!important;height:auto!important;max-width:none!important;max-height:120px!important;margin:0!important;z-index:14!important;object-fit:contain!important;transform:translate(-50%,-88%)!important;pointer-events:none!important;}
+ .cw-v2 .walk-rabbit{display:block!important;position:absolute!important;left:30%!important;top:84%!important;bottom:auto!important;right:auto!important;width:clamp(64px,19%,88px)!important;height:auto!important;max-width:none!important;max-height:120px!important;margin:0!important;z-index:14!important;object-fit:contain!important;transform:translate(-50%,-88%)!important;pointer-events:none!important;}
  .cw-v2 .walk-rabbit.cw-walking{animation:cw-bounce .3s ease-in-out infinite alternate!important;}
  @keyframes cw-bounce{to{transform:translate(-50%,-98%) rotate(3deg)}}
  .cw-v2 .walk-route,.cw-v2 .walk-start,.cw-v2 .walk-goal{display:none!important;}
@@ -32,8 +33,8 @@ function init(){
  .cw-stop{position:absolute;z-index:12;transform:translate(-50%,-50%);border:3px solid white;border-radius:50%;width:37px;height:37px;background:#ffe05b;color:#755500;font-weight:900;font-size:15px;box-shadow:0 2px 6px #0005;cursor:pointer;}
  .cw-stop:disabled{background:#dceef1;color:#6e909d;cursor:default;}
  .cw-stop.cw-unlocked{background:#ff9b22;color:white;}
- .cw-goal{position:absolute;z-index:12;left:93%;top:49.5%;transform:translate(-50%,-110%);font-size:26px;text-shadow:0 2px white;pointer-events:none;}
- .cw-start{position:absolute;z-index:12;left:29.5%;top:85%;transform:translate(-50%,0);background:#039fe7;color:white;border:2px solid white;border-radius:15px;padding:3px 8px;font-size:11px;font-weight:900;pointer-events:none;}
+ .cw-goal{position:absolute;z-index:12;left:91%;top:46%;transform:translate(-50%,-110%);font-size:26px;text-shadow:0 2px white;pointer-events:none;}
+ .cw-start{position:absolute;z-index:12;left:20%;top:90%;transform:translate(-50%,0);background:#039fe7;color:white;border:2px solid white;border-radius:15px;padding:3px 8px;font-size:11px;font-weight:900;pointer-events:none;}
  .cw-overlay{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:14px;background:#05334d9c;}
  .cw-overlay.open{display:flex;}
  .cw-card{width:100%;max-width:300px;overflow:hidden;background:white;border-radius:20px;box-shadow:0 12px 30px #0004;color:#234c61;}
@@ -43,7 +44,7 @@ function init(){
  @media(prefers-reduced-motion:reduce){.cw-v2 .walk-rabbit.cw-walking{animation:none!important}}
  `;document.head.appendChild(style);scene.classList.add('cw-v2');
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','cw-path');svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('preserveAspectRatio','none');
- const d='M 295 845 C 355 770, 385 750, 455 740 S 570 725, 620 700 S 755 655, 810 605 S 900 545, 930 495';
+ const d='M 200 895 C 300 850, 310 770, 425 765 S 555 720, 620 665 S 750 595, 815 540 S 865 490, 910 460';
  for(const cls of ['cw-base','cw-yellow','cw-progress']){const p=document.createElementNS(ns,'path');p.setAttribute('class',cls);p.setAttribute('d',d);svg.appendChild(p);if(cls==='cw-base')route=p;}scene.appendChild(svg);
  SPOTS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='cw-stop';b.setAttribute('aria-label',s.title);b.addEventListener('click',e=>{e.stopPropagation();if(!demo&&steps>=s.steps)showSpot(i);});scene.appendChild(b);buttons.push(b);});
  const start=document.createElement('span');start.className='cw-start';start.textContent='START';scene.appendChild(start);
