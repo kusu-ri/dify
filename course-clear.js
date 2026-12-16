@@ -394,10 +394,16 @@
 
     function start() {
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        timer = null;
-        openCourseClear();
-      }, 3000);
+     timer = setTimeout(function () {
+ timer = null;
+
+ if (typeof window.startCoastWalkDemo === "function") {
+   window.startCoastWalkDemo();
+ } else {
+   openCourseClear();
+ }
+
+}, 3000);
     }
 
     function cancel() {
