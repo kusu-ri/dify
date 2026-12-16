@@ -53,15 +53,80 @@ function init(){
  const start=document.createElement('span');start.className='cw-start';start.textContent='START';scene.appendChild(start);
  const goal=document.createElement('span');goal.className='cw-goal';goal.textContent='⭐';scene.appendChild(goal);
  modal=document.createElement('div');modal.className='cw-overlay';modal.innerHTML='<div class="cw-card" role="dialog" aria-modal="true" aria-labelledby="cw-title"><img alt="" class="cw-image"><div class="cw-content"><small class="cw-steps"></small><h3 id="cw-title"></h3><p class="cw-description"></p><button type="button" class="cw-close">コースに戻る</button></div></div>';scene.appendChild(modal);
- select('.cw-close',modal).addEventListener('click',()=>modal.classList.remove('open'));
+ let resumeWalking = null;
+
+function closeSpotModal() {
+  modal.classList.remove('open');
+
+  if (resumeWalking) {
+    const resume = resumeWalking;
+    resumeWalking = null;
+    resume();
+  }
+}
+
+select('.cw-close', modal).addEventListener('click', closeSpotModal);
+
+modal.addEventListener('click', function(event) {
+  if (event.target === modal) {
+    closeSpotModal();
+  }
+});
+
+window.waitForSpotClose = function() {
+  return new Promise(function(resolve) {
+    resumeWalking = resolve;
+  });
+};
  update(INITIAL);
  window.startCoastWalkDemo=startDemo;
  // 実歩数の取得機能を接続する際は、この関数にコース累計歩数を渡す
  window.updateCoastWalkSteps=n=>{if(demo)return;const before=steps;update(n);const reached=SPOTS.findIndex(s=>before<s.steps&&steps>=s.steps);if(reached>=0)showSpot(reached,false);if(before<GOAL&&steps>=GOAL){modal.classList.remove('open');window.openCourseClear?.();}};
 }
 function update(n){steps=Math.max(0,Math.min(GOAL,Math.round(Number(n)||0)));const length=route.getTotalLength(),point=route.getPointAtLength(length*steps/GOAL);rabbit.style.setProperty('left',point.x/10+'%','important');rabbit.style.setProperty('top',point.y/10+'%','important');const traveled=select('.cw-progress',scene);traveled.style.strokeDasharray=`${length*steps/GOAL} ${length+10}`;if(progress)progress.style.width=steps/GOAL*100+'%';if(remaining)remaining.textContent=steps>=GOAL?'ゴール達成！':'あと '+(GOAL-steps).toLocaleString('ja-JP')+'歩！';buttons.forEach((b,i)=>{const s=SPOTS[i],p=route.getPointAtLength(length*s.steps/GOAL);b.style.left=p.x/10+'%';b.style.top=p.y/10+'%';const yes=steps>=s.steps;b.disabled=!yes;b.classList.toggle('cw-unlocked',yes);b.textContent=yes?'✓':String(i+1);});}
-function showSpot(i,automatic){const s=SPOTS[i];select('.cw-steps',modal).textContent=s.steps.toLocaleString('ja-JP')+'歩 到達！';select('#cw-title',modal).textContent=s.title;select('.cw-description',modal).textContent=s.description;const img=select('.cw-image',modal);img.style.display='block';img.src=s.image;img.alt=s.title;img.onerror=()=>{img.style.display='none'};select('.cw-close',modal).style.display=automatic?'none':'block';modal.classList.add('open');}
+function showSpot(i,automatic){const s=SPOTS[i];select('.cw-steps',modal).textContent=s.steps.toLocaleString('ja-JP')+'歩 到達！';select('#cw-title',modal).textContent=s.title;select('.cw-description',modal).textContent=s.description;const img=select('.cw-image',modal);img.style.display='block';img.src=s.image;img.alt=s.title;img.onerror=()=>{img.style.display='none'};select('.cw-close',modal).style.display='block';modal.classList.add('open');}
 function walkTo(target){return new Promise(resolve=>{const from=steps,start=performance.now();function frame(now){const f=Math.min(1,(now-start)/SEGMENT_MS);update(from+(target-from)*f);if(f<1)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});}
-async function startDemo(){if(demo||!route)return;demo=true;modal.classList.remove('open');update(0);rabbit.classList.add('cw-walking');for(let i=0;i<SPOTS.length;i++){await walkTo(SPOTS[i].steps);rabbit.classList.remove('cw-walking');showSpot(i,true);await wait(POPUP_MS);modal.classList.remove('open');rabbit.classList.add('cw-walking');}await walkTo(GOAL);rabbit.classList.remove('cw-walking');demo=false;window.openCourseClear?.();}
+async function startDemo() {
+
+  if (demo || !route) return;
+
+  demo = true;
+
+  modal.classList.remove('open');
+
+  update(0);
+
+  rabbit.classList.add('cw-walking');
+
+  for (let i = 0; i < SPOTS.length; i++) {
+
+    // 次のスポットまで歩く
+    await walkTo(SPOTS[i].steps);
+
+    // ウサギを停止
+    rabbit.classList.remove('cw-walking');
+
+    // スポット紹介を表示
+    showSpot(i, true);
+
+    // ユーザーが閉じるまで待機
+    await window.waitForSpotClose();
+
+    // ウサギの歩行を再開
+    rabbit.classList.add('cw-walking');
+  }
+
+  // 最後のゴールまで歩く
+  await walkTo(GOAL);
+
+  rabbit.classList.remove('cw-walking');
+
+  demo = false;
+
+  // 既存のゴール達成モーダル
+  if (typeof window.openCourseClear === 'function') {
+    window.openCourseClear();
+  }
+}{if(demo||!route)return;demo=true;modal.classList.remove('open');update(0);rabbit.classList.add('cw-walking');for(let i=0;i<SPOTS.length;i++){await walkTo(SPOTS[i].steps);rabbit.classList.remove('cw-walking');showSpot(i,true);await wait(POPUP_MS);modal.classList.remove('open');rabbit.classList.add('cw-walking');}await walkTo(GOAL);rabbit.classList.remove('cw-walking');demo=false;window.openCourseClear?.();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
